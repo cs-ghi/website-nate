@@ -3,11 +3,12 @@ import { Course, TeachingClip } from 'src/app/interfaces/teaching.model';
 // Videos are 1080p H.264 with the index at the front (so playback starts
 // before the file finishes downloading). Source and render scripts live with
 // the course files, in mat223/ch7-manim/, mat223/ch8-manim/, mat223/ch9-10-manim/ and mat223/ch11-manim/,
-// not in this repo.
+// and from Chapter 12 on in the mat223-manim repository, not in this repo.
 const MAT223_CH7 = 'assets/teaching/mat223/ch7';
 const MAT223_CH8 = 'assets/teaching/mat223/ch8';
 const MAT223_CH9_10 = 'assets/teaching/mat223/ch9-10';
 const MAT223_CH11 = 'assets/teaching/mat223/ch11';
+const MAT223_CH12 = 'assets/teaching/mat223/ch12';
 
 function clipsIn(dir: string) {
   return (code: string, file: string, title: string, blurb: string, seconds: number): TeachingClip => ({
@@ -26,6 +27,8 @@ const ch8 = clipsIn(MAT223_CH8);
 const ch9 = clipsIn(MAT223_CH9_10);
 // In Chapter 11 the O clips are numbered in the order they are played; W clips show applications.
 const ch11 = clipsIn(MAT223_CH11);
+// In Chapter 12 the S clips are numbered in the order they are played; W clips show applications.
+const ch12 = clipsIn(MAT223_CH12);
 
 export const COURSES: Course[] = [
   {
@@ -36,8 +39,79 @@ export const COURSES: Course[] = [
     role: 'Instructor',
     institution: 'University of Toronto',
     blurb: 'Animations for lecture: determinants as area and volume, coordinates and change of basis, ' +
-      'eigenvalues and diagonalization, and orthogonality.',
+      'eigenvalues and diagonalization, orthogonality, the Spectral Theorem and the singular value decomposition.',
     chapters: [
+      {
+        title: 'Chapter 12: Spectral Theorem and Singular Value Decomposition',
+        blurb:
+          'Symmetric matrices have an orthonormal basis of eigenvectors (the Spectral Theorem), and every matrix is ' +
+          'UΣQᵀ with U and Q orthogonal (the singular value decomposition). The running examples are ' +
+          'S = [[2, 1], [1, 2]] and M = [[3, 0], [4, 5]].',
+        groups: [
+          {
+            title: 'Where the chapter is used',
+            sheet: { src: `${MAT223_CH12}/spectral-svd-one-page.pdf`, label: 'Chapter 12 on one page (PDF)' },
+            clips: [
+              ch12('W0', 'W0_WhyThisChapter', 'Why the Spectral Theorem and the SVD?',
+                'Four uses: directions of greatest spread in data, photo compression, vibrations and recommendations.', 21),
+              ch12('W1', 'W1_DataSpread', 'Directions of greatest spread in data',
+                'The matrix of averaged products of hypothetical midterm and final marks is symmetric, so its eigenvectors are perpendicular (Theorem 12.3); the first is the direction of greatest spread.', 49),
+              ch12('W2', 'W2_PhotoCompression', 'Compressing a photo, part 2: the SVD',
+                'A photo is a matrix, and UΣQᵀ is a sum of column-times-row terms made from the photo itself (in Chapter 11 the patterns were fixed in advance). The largest terms keep most of the picture, the error is the length of the dropped part, and no other choice of k terms does better.', 57),
+              ch12('W3', 'W3_Springs', 'Vibrations: two masses on springs',
+                'The force on two masses joined by springs is −Kx with K symmetric, so its eigenvectors are perpendicular (Theorem 12.3). Started along one, the masses keep its shape; every motion is a sum of the two.', 59),
+              ch12('W4', 'W4_Recommendations', 'Recommendations: filling in a table',
+                'Made-up ratings with gaps, filled in so that the table is nearly two column-times-row terms: off by 0.32 stars on average. The first term is each film\'s average; the second finds the two genres and their fans.', 60),
+            ],
+          },
+          {
+            title: 'The Spectral Theorem',
+            clips: [
+              ch12('S01', 'S01_OrthogonallyDiagonalizable', 'Orthogonally diagonalizable',
+                'Chapter 10’s A and S = [[2, 1], [1, 2]] both have a basis of eigenvectors; only for S is it orthogonal, and QᵀSQ = D with Q orthogonal (Definition 12.1).', 37),
+              ch12('S02', 'S02_WhichMatrices', 'Which matrices have an orthonormal eigenbasis?',
+                'A rotation, a shear, Chapter 10’s A and S: only S has perpendicular eigenvector lines, and only S equals its transpose (Theorem 12.3).', 48),
+              ch12('S03', 'S03_SymmetricRealEigenvalues', 'Symmetric 2 × 2 matrices: real eigenvalues',
+                'For [[a, b], [b, c]] the discriminant of χ is (a − c)² + 4b² ≥ 0, so the eigenvalues are real (Lemma 12.4(1) for 2 × 2 matrices).', 47),
+              ch12('S04', 'S04_PerpendicularEigenspaces', 'Eigenvectors for different eigenvalues',
+                'For symmetric S every vector of E₃ is orthogonal to every vector of E₁; for Chapter 10’s A this fails (Lemma 12.4(2)).', 30),
+              ch12('S05', 'S05_SpectralLemmaProof', 'Proof of Lemma 12.4(2)',
+                '(Ax) · y = x · (Aᵀy) for every A, so for symmetric A, λ(x · y) = μ(x · y), and x · y = 0 when λ ≠ μ.', 42),
+              ch12('S06', 'S06_SpectralDecomposition', 'Spectral decomposition: rotate, stretch, rotate back',
+                'S = QDQᵀ one factor at a time: Qᵀ turns 45° clockwise, D stretches by 3, Q turns back (Definition 12.5, Remark 12.6).', 51),
+            ],
+          },
+          {
+            title: 'The singular value decomposition',
+            clips: [
+              ch12('S07', 'S07_OrthonormalInputs', 'Orthonormal inputs, perpendicular outputs',
+                'For M = [[3, 0], [4, 5]], Mv and Mw are perpendicular for an orthonormal pair v, w exactly when v, w are eigenvectors of MᵀM (Proposition 12.7).', 44),
+              ch12('S08', 'S08_SVDPlane', 'The SVD next to the spectral decomposition',
+                'S = QDQᵀ and M = UΣQᵀ side by side, one factor at a time: the same Qᵀ, a stretch along the axes, then Q turns 45° back while U turns 71.57° counterclockwise. Each Svᵢ stays on the line of vᵢ; each Mvᵢ lands on a new line, along uᵢ (Theorem 12.8).', 53),
+              ch12('S09', 'S09_SVDPlaneIntoSpace', 'From ℝ² to ℝ³: rotate, stretch, rotate',
+                'K = UΣQᵀ for a 3 × 2 matrix: Qᵀ turns the plane, Σ stretches it and places it in ℝ³, and U rotates space onto Col(K) (Theorem 12.8).', 54),
+              ch12('S10', 'S10_SingularValues', 'Singular values are the semi-axes',
+                'σᵢ = ‖Mvᵢ‖ are the semi-axes of the image of the unit circle, and σᵢ = √λᵢ with λᵢ the eigenvalues of MᵀM; a rank-one matrix has a singular value 0 (Definition 12.9, Proposition 12.10).', 54),
+              ch12('S11', 'S11_SymmetricSingularValues', 'Symmetric matrices: σ = |λ|',
+                'For symmetric T = [[1, 2], [2, 1]] with eigenvalues 3 and −1, the singular values are 3 and 1; the sign moves into U (Exercise P12.1).', 32),
+            ],
+          },
+          {
+            title: 'Lecture Activities 12.1 to 12.4',
+            blurb: 'These use the CAP\'s numbers and show the answers, so try each activity first.',
+            clips: [
+              ch12('R01', 'R01_LA121', 'Lecture Activity 12.1',
+                'E₇ and E₂ of [[3, 2], [2, 6]] are perpendicular; normalized, they give Q with QᵀAQ = diag(7, 2).', 29),
+              ch12('R02', 'R02_LA122', 'Lecture Activity 12.2',
+                'A = QDQᵀ one factor at a time: Qᵀ turns 63.43° clockwise, D stretches by 7 and 2, Q turns 63.43° counterclockwise.', 54),
+              ch12('R03', 'R03_LA123', 'Lecture Activity 12.3',
+                'The 3 × 2 matrix [[1, 1], [1, 2], [1, −1]]: singular values √7 and √2, the orthonormal bases {v₁, v₂} and {u₁, u₂, u₃}, and the three factors.', 62),
+              ch12('R04', 'R04_LA124', 'Lecture Activity 12.4',
+                'The singular values of A, B and C, and what they say: injective, a singular value 0, and a reflection followed by scaling.', 59),
+            ],
+          },
+        ],
+      },
       {
         title: 'Chapter 11: Orthogonality',
         blurb:
