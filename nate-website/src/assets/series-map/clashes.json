@@ -1,5 +1,21 @@
 [
   {
+    "kind": "unmapped-dir",
+    "severity": "warn",
+    "message": "Directory 'tmp' has no codename (add it to overlay.yaml 'dirs:').",
+    "refs": [
+      "tmp"
+    ]
+  },
+  {
+    "kind": "phantom-node",
+    "severity": "info",
+    "message": "'NatePadicHodge' is planned (cited/registered but has no folder yet).",
+    "refs": [
+      "NatePadicHodge"
+    ]
+  },
+  {
     "kind": "unknown-codename",
     "severity": "error",
     "message": "\\cite{NateBirationalGeometry} resolves to no known book. Fix the citation or add an alias/registry entry.",
@@ -15,6 +31,15 @@
     "refs": [
       "NateDerivedAlgGeo",
       "algebraic-geometry/EYNTKA_algGeo.tex"
+    ]
+  },
+  {
+    "kind": "unknown-codename",
+    "severity": "error",
+    "message": "\\cite{NateAlgNum} resolves to no known book. Fix the citation or add an alias/registry entry.",
+    "refs": [
+      "NateAlgNum",
+      "algebraic-geometry/drafts/INTRO-PROPOSAL-2026-12-04-author-edit.tex"
     ]
   },
   {
@@ -54,6 +79,14 @@
   {
     "kind": "phantom-node",
     "severity": "info",
+    "message": "'NatePerfectoidGeometry' is planned (cited/registered but has no folder yet).",
+    "refs": [
+      "NatePerfectoidGeometry"
+    ]
+  },
+  {
+    "kind": "phantom-node",
+    "severity": "info",
     "message": "'NateGeometricAnalysis' is planned (cited/registered but has no folder yet).",
     "refs": [
       "NateGeometricAnalysis"
@@ -62,9 +95,9 @@
   {
     "kind": "phantom-node",
     "severity": "info",
-    "message": "'NatePadicHodge' is planned (cited/registered but has no folder yet).",
+    "message": "'NateHigherToposTheory' is planned (cited/registered but has no folder yet).",
     "refs": [
-      "NatePadicHodge"
+      "NateHigherToposTheory"
     ]
   },
   {
@@ -167,14 +200,6 @@
   {
     "kind": "phantom-node",
     "severity": "info",
-    "message": "'NateHigherToposTheory' is planned (cited/registered but has no folder yet).",
-    "refs": [
-      "NateHigherToposTheory"
-    ]
-  },
-  {
-    "kind": "phantom-node",
-    "severity": "info",
     "message": "'NateHomotopyTypeTheory' is planned (cited/registered but has no folder yet).",
     "refs": [
       "NateHomotopyTypeTheory"
@@ -215,17 +240,25 @@
   {
     "kind": "phantom-node",
     "severity": "info",
-    "message": "'NateAutomorphicGaloisReps' is planned (cited/registered but has no folder yet).",
+    "message": "'NateArithModularCurves' is planned (cited/registered but has no folder yet).",
     "refs": [
-      "NateAutomorphicGaloisReps"
+      "NateArithModularCurves"
     ]
   },
   {
     "kind": "phantom-node",
     "severity": "info",
-    "message": "'NatePerfectoidGeometry' is planned (cited/registered but has no folder yet).",
+    "message": "'NateNeronModels' is planned (cited/registered but has no folder yet).",
     "refs": [
-      "NatePerfectoidGeometry"
+      "NateNeronModels"
+    ]
+  },
+  {
+    "kind": "phantom-node",
+    "severity": "info",
+    "message": "'NateAutomorphicGaloisReps' is planned (cited/registered but has no folder yet).",
+    "refs": [
+      "NateAutomorphicGaloisReps"
     ]
   },
   {
@@ -277,15 +310,6 @@
     "refs": [
       "NateModularForms",
       "NateEllipticCurves"
-    ]
-  },
-  {
-    "kind": "unsupported-edge",
-    "severity": "info",
-    "message": "Overlay coreq (NatePadicHodge -> NateEtaleCohomology) is manual, no backing \\cite found.",
-    "refs": [
-      "NatePadicHodge",
-      "NateEtaleCohomology"
     ]
   },
   {
@@ -768,6 +792,15 @@
   {
     "kind": "unsupported-edge",
     "severity": "info",
+    "message": "Overlay prereq (NateAlgGeo -> NatePadicHodge) is manual, no backing \\cite found.",
+    "refs": [
+      "NateAlgGeo",
+      "NatePadicHodge"
+    ]
+  },
+  {
+    "kind": "unsupported-edge",
+    "severity": "info",
     "message": "Overlay prereq (NateComplexAnalysis -> NateModularForms) is manual, no backing \\cite found.",
     "refs": [
       "NateComplexAnalysis",
@@ -816,6 +849,123 @@
     "message": "Overlay prereq (NateModularForms -> NateModularityLifting) is manual, no backing \\cite found.",
     "refs": [
       "NateModularForms",
+      "NateModularityLifting"
+    ]
+  },
+  {
+    "kind": "unsupported-edge",
+    "severity": "info",
+    "message": "Overlay prereq (NateModularForms -> NateArithModularCurves) is manual, no backing \\cite found.",
+    "refs": [
+      "NateModularForms",
+      "NateArithModularCurves"
+    ]
+  },
+  {
+    "kind": "unsupported-edge",
+    "severity": "info",
+    "message": "Overlay prereq (NateEllipticCurves -> NateArithModularCurves) is manual, no backing \\cite found.",
+    "refs": [
+      "NateEllipticCurves",
+      "NateArithModularCurves"
+    ]
+  },
+  {
+    "kind": "unsupported-edge",
+    "severity": "info",
+    "message": "Overlay prereq (NateAbelianVarieties -> NateArithModularCurves) is manual, no backing \\cite found.",
+    "refs": [
+      "NateAbelianVarieties",
+      "NateArithModularCurves"
+    ]
+  },
+  {
+    "kind": "unsupported-edge",
+    "severity": "info",
+    "message": "Overlay prereq (NateModuliStacks -> NateArithModularCurves) is manual, no backing \\cite found.",
+    "refs": [
+      "NateModuliStacks",
+      "NateArithModularCurves"
+    ]
+  },
+  {
+    "kind": "unsupported-edge",
+    "severity": "info",
+    "message": "Overlay prereq (NatePadicHodge -> NateArithModularCurves) is manual, no backing \\cite found.",
+    "refs": [
+      "NatePadicHodge",
+      "NateArithModularCurves"
+    ]
+  },
+  {
+    "kind": "unsupported-edge",
+    "severity": "info",
+    "message": "Overlay prereq (NateNeronModels -> NateArithModularCurves) is manual, no backing \\cite found.",
+    "refs": [
+      "NateNeronModels",
+      "NateArithModularCurves"
+    ]
+  },
+  {
+    "kind": "unsupported-edge",
+    "severity": "info",
+    "message": "Overlay prereq (NateAbelianVarieties -> NateNeronModels) is manual, no backing \\cite found.",
+    "refs": [
+      "NateAbelianVarieties",
+      "NateNeronModels"
+    ]
+  },
+  {
+    "kind": "unsupported-edge",
+    "severity": "info",
+    "message": "Overlay prereq (NateGeoRepTheory -> NateNeronModels) is manual, no backing \\cite found.",
+    "refs": [
+      "NateGeoRepTheory",
+      "NateNeronModels"
+    ]
+  },
+  {
+    "kind": "unsupported-edge",
+    "severity": "info",
+    "message": "Overlay prereq (NateAlgGeo -> NateNeronModels) is manual, no backing \\cite found.",
+    "refs": [
+      "NateAlgGeo",
+      "NateNeronModels"
+    ]
+  },
+  {
+    "kind": "unsupported-edge",
+    "severity": "info",
+    "message": "Overlay prereq (NateCommAlg -> NateNeronModels) is manual, no backing \\cite found.",
+    "refs": [
+      "NateCommAlg",
+      "NateNeronModels"
+    ]
+  },
+  {
+    "kind": "unsupported-edge",
+    "severity": "info",
+    "message": "Overlay prereq (NateLocalFieldTheory -> NateNeronModels) is manual, no backing \\cite found.",
+    "refs": [
+      "NateLocalFieldTheory",
+      "NateNeronModels"
+    ]
+  },
+  {
+    "kind": "unsupported-edge",
+    "severity": "info",
+    "message": "Overlay prereq (NateArithModularCurves -> NateModularityLifting) is manual, no backing \\cite found.",
+    "refs": [
+      "NateArithModularCurves",
+      "NateModularityLifting"
+    ]
+  },
+  {
+    "kind": "unsupported-edge",
+    "severity": "info",
+    "message": "Overlay prereq (NateTraceFormula -> NateModularityLifting) is manual, no backing \\cite found.",
+    "refs": [
+      "NateTraceFormula",
       "NateModularityLifting"
     ]
   },
@@ -975,7 +1125,7 @@
   {
     "kind": "heavy-reference",
     "severity": "info",
-    "message": "NateAlgGeo -> NateModuliStacks is cited in 6 files but is still a 'reference'; consider promoting to prereq.",
+    "message": "NateAlgGeo -> NateModuliStacks is cited in 8 files but is still a 'reference'; consider promoting to prereq.",
     "refs": [
       "NateAlgGeo",
       "NateModuliStacks"
@@ -984,10 +1134,28 @@
   {
     "kind": "heavy-reference",
     "severity": "info",
-    "message": "NateAlgGeo -> NateEtaleCohomology is cited in 7 files but is still a 'reference'; consider promoting to prereq.",
+    "message": "NateAlgGeo -> NateComplexAnalysis is cited in 3 files but is still a 'reference'; consider promoting to prereq.",
+    "refs": [
+      "NateAlgGeo",
+      "NateComplexAnalysis"
+    ]
+  },
+  {
+    "kind": "heavy-reference",
+    "severity": "info",
+    "message": "NateAlgGeo -> NateEtaleCohomology is cited in 9 files but is still a 'reference'; consider promoting to prereq.",
     "refs": [
       "NateAlgGeo",
       "NateEtaleCohomology"
+    ]
+  },
+  {
+    "kind": "heavy-reference",
+    "severity": "info",
+    "message": "NateAlgGeo -> NateIntersectionTheory is cited in 3 files but is still a 'reference'; consider promoting to prereq.",
+    "refs": [
+      "NateAlgGeo",
+      "NateIntersectionTheory"
     ]
   },
   {
@@ -1020,10 +1188,37 @@
   {
     "kind": "heavy-reference",
     "severity": "info",
+    "message": "NateCommAlg -> NateHomologicalAlg is cited in 3 files but is still a 'reference'; consider promoting to prereq.",
+    "refs": [
+      "NateCommAlg",
+      "NateHomologicalAlg"
+    ]
+  },
+  {
+    "kind": "heavy-reference",
+    "severity": "info",
+    "message": "NateCommAlg -> NateClassicalAlgGeo is cited in 7 files but is still a 'reference'; consider promoting to prereq.",
+    "refs": [
+      "NateCommAlg",
+      "NateClassicalAlgGeo"
+    ]
+  },
+  {
+    "kind": "heavy-reference",
+    "severity": "info",
     "message": "NateCoreAlgebra -> NateAlgGeo is cited in 3 files but is still a 'reference'; consider promoting to prereq.",
     "refs": [
       "NateCoreAlgebra",
       "NateAlgGeo"
+    ]
+  },
+  {
+    "kind": "heavy-reference",
+    "severity": "info",
+    "message": "NateEtaleCohomology -> NateModuliStacks is cited in 8 files but is still a 'reference'; consider promoting to prereq.",
+    "refs": [
+      "NateEtaleCohomology",
+      "NateModuliStacks"
     ]
   },
   {
@@ -1056,15 +1251,6 @@
   {
     "kind": "heavy-reference",
     "severity": "info",
-    "message": "NateEtaleCohomology -> NateModuliStacks is cited in 5 files but is still a 'reference'; consider promoting to prereq.",
-    "refs": [
-      "NateEtaleCohomology",
-      "NateModuliStacks"
-    ]
-  },
-  {
-    "kind": "heavy-reference",
-    "severity": "info",
     "message": "NateEtaleCohomology -> NateHodgeTheory is cited in 7 files but is still a 'reference'; consider promoting to prereq.",
     "refs": [
       "NateEtaleCohomology",
@@ -1087,6 +1273,15 @@
     "refs": [
       "NateEtaleCohomology",
       "NateCFT"
+    ]
+  },
+  {
+    "kind": "heavy-reference",
+    "severity": "info",
+    "message": "NateHigherCategoryTheory -> NateHigherToposTheory is cited in 3 files but is still a 'reference'; consider promoting to prereq.",
+    "refs": [
+      "NateHigherCategoryTheory",
+      "NateHigherToposTheory"
     ]
   },
   {
