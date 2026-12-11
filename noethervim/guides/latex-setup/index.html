@@ -194,9 +194,13 @@ additionally wants the <code dir="auto">exercises</code> package, which supplies
 switch: <code dir="auto">FIG</code> reads <code dir="auto">figure_folders</code> and offers whichever of them exists
 beside your document or one level up, so it fits either layout instead of
 assuming this one.</p>
-<p><code dir="auto">&lt;Space&gt;es</code> opens the snippet files, with the ones a plugin ships marked
-read-only and a route to start your own for the same filetype. Reading how
-one is built is the fastest way to write a different one.</p>
+<p><code dir="auto">&lt;Space&gt;es</code> opens the snippet files, yours first, with the ones a plugin ships
+marked read-only and a route to start your own for the same filetype. Reading
+how one is built is the fastest way to write a different one. To change one of
+the plugin’s snippets, put the cursor on it in its file and press <code dir="auto">,ce</code> (or
+<code dir="auto">&lt;C-e&gt;</code> on it in the <code dir="auto">&lt;Space&gt;cs</code> picker): it is copied into your own file, and
+the original stays off for as long as your copy exists. A whole file of them,
+the environments say, switches off with <code dir="auto">&lt;A-x&gt;</code> in <code dir="auto">&lt;Space&gt;cs</code>.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="navigating-by-structure-including-your-own-environments">Navigating by structure, including your own environments</h2><a class="sl-anchor-link" href="#navigating-by-structure-including-your-own-environments"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Navigating by structure, including your own environments”</span></a></div>
 <p><code dir="auto">]g</code> and <code dir="auto">[g</code> jump between theorem environments, <code dir="auto">]p</code> and <code dir="auto">]x</code> between proofs
 and examples. The names each one matches are a list rather than something

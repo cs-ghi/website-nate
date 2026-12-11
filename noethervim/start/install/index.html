@@ -99,7 +99,10 @@ an <a href="https://github.com/neovim/neovim/releases">AppImage</a>, or
 <p>Some bundles need tools you install yourself. Optional extras are left out
 here; <code dir="auto">:checkhealth noethervim</code> reports the full picture for the bundles you
 actually enabled, and every bundle file lists its own requirements in its
-header.</p>
+header. A bundle you enabled that cannot work without a missing tool also
+says so, once a session, where it matters: <code dir="auto">latexmk</code> on the first <code dir="auto">.tex</code>
+file, <code dir="auto">gh</code> when Neovim starts with no file to open. <code dir="auto">tool_warnings</code> in
+<code dir="auto">lua/user/config.lua</code> silences it.</p>
 <details>
 <summary>Bundles: extra tooling</summary>
 <!-- BEGIN GENERATED: bundle-requirements -->
