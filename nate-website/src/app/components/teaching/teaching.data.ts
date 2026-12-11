@@ -4,6 +4,10 @@ import { Course, TeachingClip } from 'src/app/interfaces/teaching.model';
 // before the file finishes downloading). Source and render scripts live with
 // the course files, in mat223/ch7-manim/, mat223/ch8-manim/, mat223/ch9-10-manim/ and mat223/ch11-manim/,
 // and from Chapter 12 on in the mat223-manim repository, not in this repo.
+// The Chapter 4 to 6 clips arrived as finished videos; their source is in neither place.
+const MAT223_CH4 = 'assets/teaching/mat223/ch4';
+const MAT223_CH5 = 'assets/teaching/mat223/ch5';
+const MAT223_CH6 = 'assets/teaching/mat223/ch6';
 const MAT223_CH7 = 'assets/teaching/mat223/ch7';
 const MAT223_CH8 = 'assets/teaching/mat223/ch8';
 const MAT223_CH9_10 = 'assets/teaching/mat223/ch9-10';
@@ -21,6 +25,11 @@ function clipsIn(dir: string) {
   });
 }
 
+// Chapters 4 to 6: the R numbers count the full set of clips for the chapter's lecture activities,
+// so clips added later slot into the gaps without renaming the others.
+const ch4 = clipsIn(MAT223_CH4);
+const ch5 = clipsIn(MAT223_CH5);
+const ch6 = clipsIn(MAT223_CH6);
 const ch7 = clipsIn(MAT223_CH7);
 const ch8 = clipsIn(MAT223_CH8);
 // Chapters 9 and 10 were one CAP and share a folder. Their file names start with the order they're played in.
@@ -38,7 +47,8 @@ export const COURSES: Course[] = [
     term: 'Fall 2026',
     role: 'Instructor',
     institution: 'University of Toronto',
-    blurb: 'Animations for lecture: determinants as area and volume, coordinates and change of basis, ' +
+    blurb: 'Animations for lecture: linear transformations, rank and nullity, matrix algebra, ' +
+      'determinants as area and volume, coordinates and change of basis, ' +
       'eigenvalues and diagonalization, orthogonality, the Spectral Theorem and the singular value decomposition.',
     chapters: [
       {
@@ -430,6 +440,74 @@ export const COURSES: Course[] = [
                 'Both columns lie on y = 2x, so C sends the plane onto a line: det C = 0.', 40),
               ch7('R06', 'R06_LA76D', 'LA 7.6 P4: det D',
                 'Area ½, positively oriented: det D = ½.', 43),
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Chapter 6: Matrix Algebra',
+        blurb:
+          'Sums, products and inverses of matrices. AB is defined only when A has as many columns as B has rows, ' +
+          'each entry of AB is a row of A dotted with a column of B, and A⁻¹ comes from row reducing (A | I).',
+        groups: [
+          {
+            title: 'Lecture Activities 6.4, 6.5 and 6.7',
+            blurb: 'These use the CAP\'s numbers and show the answers, so try each activity first.',
+            clips: [
+              ch6('R04', 'R04_LA64', 'Lecture Activity 6.4',
+                'For 2 × 2 matrices, each column of AB is A times a column of B, so a combination of the columns of A. Read A by rows instead, and entry (i, j) of AB is row i of A dotted with column j of B.', 49),
+              ch6('R05', 'R05_LA65', 'Lecture Activity 6.5',
+                'Sizes first: A is 2 × 4, B is 4 × 2 and C is 3 × 4, so AB, BA and CB are defined and AC, CA and BC are not. Then each entry as a row dotted with a column: AB = [[2, −5], [8, 4]], a 4 × 4 BA, and CB = [[5, −1], [6, 4], [−3, 4]].', 57),
+              ch6('R07', 'R07_LA67', 'Lecture Activity 6.7',
+                'Row reduce (A | I₃) in four steps until the left half is I₃ (Theorem 6.12); the right half is A⁻¹ = [[1, −2, −5], [0, 1, 4], [0, 0, −1]].', 41),
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Chapter 5: Fundamental Subspaces',
+        blurb:
+          'The kernel of a linear map (the vectors it sends to 0), its image (the outputs it reaches), and the ' +
+          'Rank–Nullity Theorem: their dimensions add up to the dimension of the domain.',
+        groups: [
+          {
+            title: 'Lecture Activities 5.2, 5.3 and 5.5',
+            blurb: 'These use the CAP\'s numbers and show the answers, so try each activity first.',
+            clips: [
+              ch5('R02', 'R02_LA52', 'Lecture Activity 5.2',
+                'The columns of M_F span im(F), and rref(M_F) has two pivots, so rank(F) = 2. The solutions of M_F x = 0 are the line through (−1, 1, 1), so nullity(F) = 1, and 2 + 1 = 3 = dim ℝ³.', 49),
+              ch5('R03', 'R03_LA53', 'Lecture Activity 5.3',
+                'rref(A) = I₃, so the three columns are a basis for Col(A) and A sends the unit cube to a solid box: rank(A) = 3. Only 0 lands on 0, so Nul(A) = {0}, nullity(A) = 0, and 3 + 0 = 3.', 48),
+              ch5('R05', 'R05_LA55', 'Lecture Activity 5.5',
+                'The system is Cx = 0 for C = [[1, 2, 4], [1, 1, −1], [0, 1, 5]]; rref(C) has two pivots, so nullity(C) = 3 − 2 = 1 (Theorem 5.8). The three planes meet in the line Span((6, −5, 1)).', 38),
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Chapter 4: Linear Transformations',
+        blurb:
+          'Matrix transformations T_A(x) = Ax, linearity, the defining matrix of a linear map, and injective and ' +
+          'surjective maps. Most clips draw a map as its domain next to its codomain.',
+        groups: [
+          {
+            title: 'Lecture Activities 4.1 and 4.3 to 4.8',
+            blurb: 'These use the CAP\'s numbers and show the answers, so try each activity first.',
+            clips: [
+              ch4('R01', 'R01_LA41', 'Lecture Activity 4.1',
+                'Ax = (4, 1, −1) and By = (4, 5), with the columns scaled and placed tip to tail. Ay and Bx are not defined, since each component needs its own column (Definition 4.1).', 75),
+              ch4('R02', 'R02_LA43', 'Lecture Activity 4.3',
+                'F(x, y) = (x², y²) sends e₁ + e₁ to (4, 0), but F(e₁) + F(e₁) = (2, 0), so F is not linear. G(x, y) = (x + y, x) satisfies both conditions of Definition 4.4 for any vectors and scalars.', 51),
+              ch4('R03', 'R03_LA44', 'Lecture Activity 4.4',
+                'From F(e₁) = (1, −1) and F(e₂) = (1, 2) alone: F(1, 1) = (2, 1), F(2, 3) = (5, 4), then F(x, y) = (x + y, −x + 2y) on the whole grid. The columns of M = [[1, 1], [−1, 2]] are F(e₁) and F(e₂), as in Theorem 4.8.', 60),
+              ch4('R04', 'R04_LA45', 'Lecture Activity 4.5',
+                'A rotation keeps lines as lines and fixes the origin, so it is linear. Where e₁ and e₂ land gives M_F = [[0, −1], [1, 0]] for θ = 90° and [[cos θ, −sin θ], [sin θ, cos θ]] for any θ (Theorem 4.8).', 38),
+              ch4('R05', 'R05_LA46', 'Lecture Activity 4.6',
+                'Each part starts from a different corner of the translation square (a system, a matrix-vector equation, a linear transformation, a vector equation) and fills in the other three. The maps T_A go ℝ² → ℝ², ℝ³ → ℝ², ℝ² → ℝ³ and ℝ⁴ → ℝ².', 51),
+              ch4('R06', 'R06_LA47', 'Lecture Activity 4.7',
+                'T_A sends ℝ² onto a plane in ℝ³ that misses (0, 0, 1), so it is injective but not surjective. T_B(x, y, z) = (x, y + z) reaches every (a, b) but sends the line through (0, 1, −1) to 0, T_C is the identity, and Theorem 4.13 states the pattern.', 47),
+              ch4('R07', 'R07_LA48', 'Lecture Activity 4.8',
+                'Write each defining matrix, row reduce and circle the pivots (Theorem 4.13): F is injective but not surjective, G is neither, and M_H reduces to I, so H is bijective.', 45),
             ],
           },
         ],
