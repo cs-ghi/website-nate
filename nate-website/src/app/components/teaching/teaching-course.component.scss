@@ -5,7 +5,112 @@ $ink: #bab0b0;
 $ink-strong: #c0b6aa;
 $clip-bg: #101218;   // the clips' own background colour
 
-.chapter { margin-bottom: 3.5em; }
+// Jumping to a chapter leaves its title below the site header and the chapter bar.
+.chapter {
+    margin-bottom: 3.5em;
+    scroll-margin-top: 120px;
+}
+
+// ── Chapter bar ───────────────────────────────────────────────────
+// Same frosted sticky bar as the judo page. It spans the container,
+// padding included, and appHideOnScroll adds is-pinned / is-hidden.
+.chapter-nav {
+    position: sticky;
+    top: 50px;   // replaced by the measured height of the fixed site header
+    z-index: 50;
+    margin: -0.4em -0.75rem 1.6em;
+    border-bottom: 1px solid transparent;
+    transition: transform 0.28s ease, opacity 0.28s ease, visibility 0s,
+        background-color 0.2s ease, border-color 0.2s ease;
+
+    &.is-pinned {
+        background-color: rgba(8, 8, 10, 0.82);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-bottom-color: rgba(70, 66, 63, 0.45);
+    }
+
+    // Transform and opacity only: see HideOnScrollDirective.
+    &.is-hidden {
+        transform: translateY(-100%);
+        opacity: 0;
+        visibility: hidden;
+        transition: transform 0.28s ease, opacity 0.28s ease, visibility 0s linear 0.28s,
+            background-color 0.2s ease, border-color 0.2s ease;
+    }
+}
+
+.chapter-nav-inner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 0.75rem;
+}
+
+.nav-label {
+    flex-shrink: 0;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #6b6560;
+    user-select: none;
+}
+
+.chips {
+    position: relative;   // offsetParent for keeping the current chip in view
+    display: flex;
+    gap: 6px;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
+}
+
+.chip {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    height: 32px;
+    padding: 0 10px;
+    border-radius: 999px;
+    border: 1px solid #46474d;
+    background: rgba(255, 255, 255, 0.03);
+    color: #a49b96;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+
+    &:hover { border-color: variables.$bg-secondary; color: $ink-strong; }
+    &:focus-visible { outline: 2px solid variables.$bg-secondary; outline-offset: 2px; }
+
+    &.current {
+        background: variables.$bg-secondary;
+        border-color: variables.$bg-secondary;
+        color: #17171a;
+    }
+}
+
+.nav-current {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: $ink-strong;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+// Phones: chips on one scrolling row, the chapter name on its own line.
+@media (max-width: 640px) {
+    .chapter-nav-inner { flex-wrap: wrap; row-gap: 6px; }
+    .chips { flex: 1 1 0; }
+    .nav-current { flex-basis: 100%; font-size: 13.5px; }
+    .chapter { scroll-margin-top: 140px; }   // the bar is two rows here
+}
 
 .chapter-title {
     color: $ink-strong;

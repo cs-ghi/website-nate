@@ -7,8 +7,29 @@
         <mat-divider class="divider"></mat-divider>
       </div>
 
-      @for (ch of c.chapters; track ch.title) {
-        <section class="chapter">
+      <!-- Chapter bar: sticks under the site header, hides while scrolling down
+           and comes back on the way up (appHideOnScroll). -->
+      @if (c.chapters.length > 1) {
+        <nav class="chapter-nav" appHideOnScroll aria-label="Chapters" [style.top.px]="headerHeight()">
+          <div class="chapter-nav-inner">
+            <span class="nav-label">Chapter</span>
+            <div class="chips" #chips>
+              @for (ch of c.chapters; track ch.title; let i = $index) {
+                <a class="chip"
+                  [class.current]="current() === i"
+                  [attr.aria-current]="current() === i ? 'location' : null"
+                  [href]="'/teaching/' + c.slug + '#' + anchor(ch, i)"
+                  [title]="ch.title"
+                  (click)="jump($event, i)">{{ chapterNumber(ch, i) }}</a>
+              }
+            </div>
+            <span class="nav-current" aria-hidden="true">{{ chapterName(c.chapters[current()]) }}</span>
+          </div>
+        </nav>
+      }
+
+      @for (ch of c.chapters; track ch.title; let i = $index) {
+        <section class="chapter" #chapterSection [id]="anchor(ch, i)">
           <h2 class="chapter-title">{{ ch.title }}</h2>
           <p class="chapter-blurb">{{ ch.blurb }}</p>
 
