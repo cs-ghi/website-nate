@@ -216,6 +216,11 @@ but moves to the next match.</li>
 <li><code dir="auto">&lt;c-l&gt;</code> in insert mode in a buffer with writing (latex, markdown, etc.) will auto-fix the last
 spelling mistake: if you wrote <code dir="auto">helllo world |</code> and press <code dir="auto">&lt;c-l&gt;</code> when at <code dir="auto">|</code> then it will give you
 <code dir="auto">hello world |</code> and bring you back to the same cursor position.</li>
+<li><strong><code dir="auto">g]&lt;Space&gt;</code> and <code dir="auto">g[&lt;Space&gt;</code></strong>: Neovim’s <code dir="auto">]&lt;Space&gt;</code> / <code dir="auto">[&lt;Space&gt;</code> for the
+screen line, as <code dir="auto">gj</code> is <code dir="auto">j</code>’s. In a wrapped paragraph they split the line
+where the cursor’s screen line ends or starts and put a blank line between,
+turning one paragraph into two at the line you are looking at. A word is
+never cut, and a count adds more blank lines.</li>
 <li><strong><code dir="auto">[f</code> and <code dir="auto">]f</code></strong>: previous and next file in the current directory,
 alphabetically, wrapping at the ends. Useful for numbered or dated files:
 chapters, notes, migrations.</li>
@@ -225,6 +230,13 @@ without touching its indentation and <code dir="auto">cil</code> retypes it in p
 whole line up to the break, so <code dir="auto">dal</code> empties a line and keeps it, where <code dir="auto">dd</code>
 would take the line with it, and <code dir="auto">yal</code> puts the line in a register as text,
 ready for <code dir="auto">p</code> to drop it inside another line instead of below it.</li>
+<li><strong>Code text objects</strong>: <code dir="auto">af</code> a function, <code dir="auto">aC</code> a class, <code dir="auto">av</code> a parameter,
+<code dir="auto">aL</code> a loop, <code dir="auto">ai</code> a conditional, <code dir="auto">ar</code> a return, <code dir="auto">ac</code> a comment, each with
+an <code dir="auto">i</code> form for the inside. They exist only in languages that have that
+structure, so <code dir="auto">af</code> in a markdown paragraph is still mini.ai’s function
+call. <code dir="auto">&gt;A</code> / <code dir="auto">&lt;A</code> swap the argument under the cursor with its neighbour in
+the same list, and in LaTeX <code dir="auto">&gt;I</code> / <code dir="auto">&lt;I</code> do the same for <code dir="auto">\item</code>s, with
+<code dir="auto">]i</code> / <code dir="auto">[i</code> to jump between them. See <code dir="auto">:help noethervim-textobjects</code>.</li>
 <li><strong><code dir="auto">zv</code> and <code dir="auto">zx</code></strong>: <code dir="auto">zz10&lt;C-e&gt;</code> and <code dir="auto">zz10&lt;C-y&gt;</code>. Centre the cursor line, then
 scroll the window ten lines, leaving the cursor on the same buffer line.</li>
 <li><strong><code dir="auto">&lt;C-w&gt;t</code></strong>: a twelve-line terminal along the bottom that toggles rather

@@ -1856,12 +1856,17 @@ Other notable keymaps: ~
                       L motion (jump to last visible line) when not on
                       a closed fold.
     `&lt;F2&gt;`            Rename (with count, LSP)
+    `g]&lt;Space&gt;`       |]&lt;Space&gt;| for the screen line: in a wrapped line,
+    `g[&lt;Space&gt;`       split it where the cursor's screen line ends
+                      (starts) and put [count] blank lines between
+                      (<a href="#noethervim-display-blank">|noethervim-display-blank|</a>)
 
     Visual: ~
     `Y`               Yank selection to clipboard
     `P`               Paste clipboard (keep registers)
     `p`               Paste over (keep register)
     `il` / `al`       Line text objects (<a href="#noethervim-line-objects">|noethervim-line-objects|</a>)
+    `af` / `if` ...   Code text objects (<a href="#noethervim-textobjects">|noethervim-textobjects|</a>)
     `&lt;Down&gt;` / `&lt;Up&gt;` Move block
 
     Insert: ~
@@ -1898,6 +1903,83 @@ Both take an operator and both work on a Visual selection.
 
 Both take a register prefix, so `"_dal` clears a line without disturbing
 the unnamed register and `"ayal` puts one in register `a`.
+
+                                                <a id="noethervim-textobjects" class="vimdoc-tag">*noethervim-textobjects*</a>
+Code text objects ~
+
+In a buffer whose language treesitter knows, NoetherVim adds text objects
+for the structure of the code. Each key is mapped only where the buffer's
+own language has that kind of object, so in prose, help and other buffers
+the key keeps whatever meaning it has there. That includes the code fences
+of a markdown file: the buffer's language is markdown, so `af` there is
+mini.ai's function call, not treesitter's function.
+
+    `af` / `if`       A function / its body
+    `aC` / `iC`       A class / its body (a heading line, in markdown)
+    `av` / `iv`       A parameter or argument
+    `aL` / `iL`       A loop
+    `ai` / `ii`       A conditional
+    `ar` / `ir`       A return statement / its value
+    `ac` / `ic`       A comment
+    `aM`              The YAML front matter of a markdown file
+
+    `&gt;A` / `&lt;A`       Swap the argument under the cursor with the next /
+                      previous one in the same list. A count moves it
+                      that many places, `.` repeats it, and at either end
+                      of the list it stops. From the indentation in front
+                      of the line's first argument, it takes that one.
+
+In tex buffers VimTeX's objects take these keys' places (`ac` / `ic` a
+command, `ae` / `ie` an environment, `am` / `im` an item, `a$` / `i$`
+math), and two pairs are added:
+
+    `]i` / `[i`       Next / previous `\item`
+    `&gt;I` / `&lt;I`       Swap the `\item` under the cursor with the next /
+                      previous one in the same list
+
+A key that a filetype plugin or your own ftplugin maps in the buffer stays
+theirs. Where none of these is mapped, `ai` / `ii` are an indent scope and
+`]i` / `[i` jump to its edges (snacks.scope), and the other keys are
+mini.ai's: `aa` an argument, `aq` a quote, `ab` a bracket, `af` a function
+call, and more; see |MiniAi-builtin-textobjects|. `aN` / `iN` reach the
+previous match. Neovim's own `an` / `in` grow and shrink a Visual
+selection by syntax node (|v_an|).
+
+To drop one, set it to `false`: &gt;lua
+    -- lua/user/plugins/treesitter.lua
+    return &#123; "nvim-treesitter/nvim-treesitter", opts = &#123; textobjects = &#123;
+      select = &#123; keymaps = &#123; ["ac"] = false &#125; &#125;,
+      swap = &#123; swap_next = &#123; ["&gt;A"] = false &#125; &#125;,
+    &#125; &#125; &#125;
+
+                                                <a id="noethervim-display-blank" class="vimdoc-tag">*noethervim-display-blank*</a>
+Blank lines at a screen line ~
+
+Neovim's |]&lt;Space&gt;| and |[&lt;Space&gt;| add blank lines below or above the
+cursor's line. In wrapped prose one line is often a whole paragraph, shown
+as several screen lines. `g]&lt;Space&gt;` and `g[&lt;Space&gt;` are their screen-line
+forms, as |gj| is |j|'s: the line is split where the cursor's screen line
+ends (`g]`) or starts (`g[`), and the blank lines go in between, which
+turns one paragraph into two at the line you are looking at.
+
+    `g]&lt;Space&gt;`       Split after the cursor's screen line
+    `g[&lt;Space&gt;`       Split before it
+
+Where a screen line ends is Neovim's own layout: 'wrap', 'linebreak',
+'breakindent', 'showbreak' and inline virtual text such as inlay hints all
+count. A word is never cut: where a screen line starts in the middle of
+one (without 'linebreak', or after the `-` of `well-known`), the split
+moves back to the start of the word, unless that word fills the whole
+screen line. The spaces at the split are removed, and the second half
+keeps the line's indentation when 'autoindent' is set.
+
+On the first or last screen line, or a line that does not wrap, they do
+what `[&lt;Space&gt;` and `]&lt;Space&gt;` do. A count adds that many blank lines, `.`
+repeats, and the cursor stays on its character.
+
+The cursor's line is drawn without conceal unless 'concealcursor' holds
+`n`; with it, what is drawn can wrap differently from what Neovim's
+layout (and |gj|) reports, and the split follows the layout.
 
                                                         <a id="noethervim-case" class="vimdoc-tag">*noethervim-case*</a>
 Capitalization operators ~
