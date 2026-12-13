@@ -30,4 +30,5 @@ export interface Course {
   institution: string;
   blurb: string;        // shown on the /teaching card
   chapters: TeachingChapter[];
+  acknowledgment?: string;   // optional thanks, shown at the bottom of the course page
 }

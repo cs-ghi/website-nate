@@ -273,3 +273,15 @@ $clip-bg: #101218;   // the clips' own background colour
 @media (max-width: 500px) {
     .clip-grid { grid-template-columns: 1fr; }
 }
+
+// Thanks line under the last chapter.
+.acknowledgment {
+    color: $ink;
+    font-size: 14px;
+    font-style: italic;
+    line-height: 24px;
+    max-width: 760px;
+    margin: 0;
+    padding-top: 1.4em;
+    border-top: 1px solid rgba(70, 66, 63, 0.45);
+}

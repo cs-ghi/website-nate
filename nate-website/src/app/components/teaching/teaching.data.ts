@@ -513,5 +513,6 @@ export const COURSES: Course[] = [
         ],
       },
     ],
+    acknowledgment: 'Special thanks to Divya Madhavan, who made all the videos for Chapters 1 to 6.',
   },
 ];
