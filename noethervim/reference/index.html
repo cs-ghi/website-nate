@@ -339,9 +339,10 @@ which work for every key:
 
   - On the spec of the plugin the key belongs to, from `user/plugins/`,
     in lazy.nvim's own form: &gt;lua
-        return &#123; "kevinhwang91/nvim-ufo", keys = &#123; &#123; "L", false &#125; &#125; &#125;
-&lt;   `:NoetherVim where L` names that plugin. Without `mode` it removes
-    the key in every mode NoetherVim maps it in.
+        return &#123; "monaqa/dial.nvim", keys = &#123; &#123; "&lt;C-a&gt;", false &#125; &#125; &#125;
+&lt;   `:NoetherVim where &lt;C-a&gt;` names that plugin. Without `mode` it
+    removes the key in every mode NoetherVim maps it in, here Normal and
+    Visual.
   - A whole set at once, with `keymaps` in `lua/user/config.lua`
     (<a href="#noethervim-user-config-data">|noethervim-user-config-data|</a>): `&#123; remaps = false &#125;` gives `j`, `s`,
     `;`, `n` and every other key NoetherVim changes back their Vim meaning,
@@ -505,6 +506,25 @@ A line can carry marks from more than one source, and only the top one is
 drawn; the click follows the glyph you can see rather than the line. The
 left button is the only one taken, so the right button still opens the
 context menu.
+
+                                                        <a id="noethervim-folds" class="vimdoc-tag">*noethervim-folds*</a>
+Folds ~
+
+A file folds by its structure. The tree-sitter tree gives the folds, and
+while a language server that can fold is attached, its folds are used
+instead, such as texlab's environments and sections. Folds start open
+('foldlevelstart' is 99) and follow your edits, and Vim's own fold keys
+(`zc`, `zo`, `zM`, `zR`, ...) work on them as documented.
+
+A closed fold shows its first line, highlighted as usual, followed by an
+arrow and the number of lines the fold hides.
+
+A 'foldmethod' or 'foldexpr' of yours, in `lua/user/options.lua` or an
+ftplugin, is used as it is: NoetherVim only switches between its own two
+expressions. A 'foldtext' of yours draws the whole line, count included.
+A filetype with neither a tree-sitter parser nor a folding server has no
+folds; to fold it by indent, in `after/ftplugin/&lt;ft&gt;.lua`: &gt;lua
+    vim.opt_local.foldmethod = "indent"
 
 ------------------------------------------------------------------------------
 4.5 HIGHLIGHTS                                    <a id="noethervim-user-highlights" class="vimdoc-tag">*noethervim-user-highlights*</a>
@@ -1873,9 +1893,6 @@ Other notable keymaps: ~
     `n` / `N`         Consistent search direction: `n` always forwards,
                       `N` always backwards
     `-`               Highlight word under cursor + count
-    `L`               Fold-peek (nvim-ufo); falls through to the default
-                      L motion (jump to last visible line) when not on
-                      a closed fold.
     `&lt;F2&gt;`            Rename (with count, LSP)
     `g]&lt;Space&gt;`       |]&lt;Space&gt;| for the screen line: in a wrapped line,
     `g[&lt;Space&gt;`       split it where the cursor's screen line ends
