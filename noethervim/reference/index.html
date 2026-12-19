@@ -140,8 +140,8 @@ Four commands, in the order worth running them: ~
                     Confirms your terminal, tools and config are in order.
                     See <a href="#noethervim-health">|noethervim-health|</a>.
     SearchLeader+cb   Enable bundles. See <a href="#noethervim-bundle-toggle">|noethervim-bundle-toggle|</a>.
-    SearchLeader+ct   Write `lua/user/` config templates. Start with
-                    `user/config.example.lua`, which is an annotated list
+    SearchLeader+ct   Write config templates into `lua/`. Start with
+                    `config.example.lua`, which is an annotated list
                     of everything the distribution lets you change about
                     its own behavior. See <a href="#noethervim-templates">|noethervim-templates|</a>.
 
@@ -179,14 +179,14 @@ live-grep them with SearchLeader+cg. All source files open read-only to
 prevent accidental edits. See <a href="#noethervim-inspect">|noethervim-inspect|</a> for the full set of
 navigation commands.
 
-NoetherVim runs your files in `lua/user/` once everything it starts is
-set up, so a value in them wins. They live in your config directory and
+NoetherVim runs your files in `lua/` once everything it starts is set
+up, so a value in them wins. They live in your config directory and
 are never touched by upstream updates.
 
                                                      <a id="noethervim-load-order" class="vimdoc-tag">*noethervim-load-order*</a>
 Loading happens in three stages. ~
 
-Stage 1 collects plugin specs. Nothing runs yet; your `user/plugins/`
+Stage 1 collects plugin specs. Nothing runs yet; your `lua/plugins/`
 files are merged last, so your `opts` win over both the distro's and any
 bundle's. A bundle sits in between: it can change a core plugin's `opts`,
 and you can change a bundle's.
@@ -195,8 +195,8 @@ Stage 2 runs the configuration, NoetherVim's first and yours last:
     NoetherVim's options, keys, profiles, autocmds, colorscheme
     the other plugins NoetherVim starts (snacks, VimTeX, lspconfig, ...)
     your plugin/ files
-    user/options.lua, user/keymaps.lua, user/autocmds.lua,
-      user/highlights.lua, in that order
+    lua/options.lua, lua/keymaps.lua, lua/autocmds.lua,
+      lua/highlights.lua, in that order
     your after/plugin/ files
 Language server settings follow Neovim's own order: NoetherVim's
 `after/lsp/&lt;server&gt;.lua`, then yours (<a href="#noethervim-user-lsp">|noethervim-user-lsp|</a>).
@@ -209,12 +209,12 @@ What stage 3 means for overrides: ~
 Stage 3 is mostly a lazy-loaded plugin's `config` running the first time
 the plugin loads. Where that `config` is NoetherVim's and sets an option,
 a global mapping or a command, it first checks whether you set it, and
-keeps yours if so: a `timeoutlen` from `user/options.lua` survives
+keeps yours if so: a `timeoutlen` from `lua/options.lua` survives
 which-key loading.
 
 Keys work the same way without waiting for stage 3. Every key NoetherVim
 maps, a lazily loaded plugin's included, is mapped in stage 2, before
-`user/keymaps.lua`, and nothing maps it again when the plugin loads. A
+`lua/keymaps.lua`, and nothing maps it again when the plugin loads. A
 `vim.keymap.set` or `vim.keymap.del` there lasts for the session. The
 plugins NoetherVim configures make none of their own default mappings
 over yours: most have them switched off, and the keys NoetherVim wants
@@ -227,7 +227,7 @@ commands and plugins too (<a href="#noethervim-where">|noethervim-where|</a>).
 Buffer keys for a filetype, and the keys mapped when a language server
 attaches, are NoetherVim's too, mapped on `FileType` and `LspAttach`. One
 you map in `after/ftplugin/&lt;ft&gt;.lua` is kept. A `FileType` or `LspAttach`
-autocmd in `user/autocmds.lua` runs after NoetherVim's, so a key it maps
+autocmd in `lua/autocmds.lua` runs after NoetherVim's, so a key it maps
 replaces the distro's.
 
 Two kinds of key stay with their plugin: blink.cmp's completion keys in
@@ -244,7 +244,7 @@ plugin's opts.
     |   |-- lsp/             LSP server settings (<a href="#noethervim-user-lsp">|noethervim-user-lsp|</a>)
     |   |   `-- lua_ls.lua   e.g., lua_ls workspace settings
     |   `-- plugin/          Code that runs after everything
-    `-- lua/user/
+    `-- lua/
         |-- config.lua       Config data table (<a href="#noethervim-user-config-data">|noethervim-user-config-data|</a>)
         |-- options.lua      vim.o overrides
         |-- keymaps.lua      Keymap overrides and additions
@@ -252,16 +252,16 @@ plugin's opts.
         |-- highlights.lua   Highlight overrides (after colorscheme)
         `-- plugins/         Personal plugins and distro opts overrides
             `-- snacks.lua   e.g., override snacks.nvim opts
-Template files are provided in the `templates/user/` directory of the
-NoetherVim repo. Copy the ones you need to your `lua/user/` and
-uncomment the relevant lines.
+Template files are provided in the `templates/` directory of the
+NoetherVim repo. Copy the ones you need to your `lua/` and uncomment
+the relevant lines.
 
 ------------------------------------------------------------------------------
 4.2 OPTIONS                                          <a id="noethervim-user-options" class="vimdoc-tag">*noethervim-user-options*</a>
 
-Create `lua/user/options.lua`. It runs after `noethervim/options.lua`,
+Create `lua/options.lua`. It runs after `noethervim/options.lua`,
 so any global value you set overwrites the distro default: &gt;lua
-    -- lua/user/options.lua
+    -- lua/options.lua
     vim.o.scrolloff = 8         -- default: 4
     vim.o.autochdir = true      -- default: false
                                                   <a id="noethervim-option-layers" class="vimdoc-tag">*noethervim-option-layers*</a>
@@ -269,10 +269,10 @@ Note: this holds for "genuinely" global options. Filetype-scoped options set
 by the ftplugin layer (`formatoptions`, `comments`, `commentstring`, and often
 `textwidth`, `tabstop`, `shiftwidth`) are only seeded in `options.lua`; an
 ftplugin runs after it and sets the effective per-buffer value. Neovim's own
-bundled ftplugins do this too, so setting one of these in `user/options.lua`
+bundled ftplugins do this too, so setting one of these in `lua/options.lua`
 does not take effect for filetypes whose ftplugin sets it. To change the
 effective value, use the filetype layer: a `FileType` autocmd in
-`lua/user/autocmds.lua`, or an `after/ftplugin/&lt;ft&gt;.lua`. For example, to stop
+`lua/autocmds.lua`, or an `after/ftplugin/&lt;ft&gt;.lua`. For example, to stop
 comment-leader continuation on &lt;Enter&gt; and o/O across filetypes: &gt;lua
     vim.api.nvim_create_autocmd("FileType", &#123;
       callback = function()
@@ -286,7 +286,7 @@ Notable non-default choices: ~
   swap's "file changed on disk" prompts produced more false positives
   than they prevented lost work. Your mileage may differ; if you
   want swap back (e.g. on flaky SSH / VM sessions), set
-  `vim.o.swapfile = true` in `user/options.lua`.
+  `vim.o.swapfile = true` in `lua/options.lua`.
 
   `autowrite` ON, `autowriteall` OFF, `autoread` ON. Buffer-switch
   commands (`:next`, `:make`, `&lt;C-^&gt;`, `:buffer`) auto-save unsaved
@@ -303,7 +303,7 @@ Notable non-default choices: ~
   overwrites disk). Treat `:e` as "load file into buffer," not
   "reload regardless of state."
 
-  Flip with `vim.o.autowriteall = true` in `user/options.lua` if you
+  Flip with `vim.o.autowriteall = true` in `lua/options.lua` if you
   prefer the classic "save everything automatically" behavior.
 
 See `noethervim/options.lua` for all defaults.
@@ -311,7 +311,7 @@ See `noethervim/options.lua` for all defaults.
 ------------------------------------------------------------------------------
 4.3 KEYMAPS                                          <a id="noethervim-user-keymaps" class="vimdoc-tag">*noethervim-user-keymaps*</a>
 
-Create `lua/user/keymaps.lua`. It runs after every key NoetherVim maps,
+Create `lua/keymaps.lua`. It runs after every key NoetherVim maps,
 a lazily loaded plugin's included: &gt;lua
     -- Override a core keymap
     vim.keymap.set("n", ";", ";")   -- revert ; to default
@@ -337,13 +337,13 @@ maps in a buffer does not exist yet when this file runs, so
 `vim.keymap.del` cannot remove it; take it away with one of these two,
 which work for every key:
 
-  - On the spec of the plugin the key belongs to, from `user/plugins/`,
+  - On the spec of the plugin the key belongs to, from `lua/plugins/`,
     in lazy.nvim's own form: &gt;lua
         return &#123; "monaqa/dial.nvim", keys = &#123; &#123; "&lt;C-a&gt;", false &#125; &#125; &#125;
 &lt;   `:NoetherVim where &lt;C-a&gt;` names that plugin. Without `mode` it
     removes the key in every mode NoetherVim maps it in, here Normal and
     Visual.
-  - A whole set at once, with `keymaps` in `lua/user/config.lua`
+  - A whole set at once, with `keymaps` in `lua/config.lua`
     (<a href="#noethervim-user-config-data">|noethervim-user-config-data|</a>): `&#123; remaps = false &#125;` gives `j`, `s`,
     `;`, `n` and every other key NoetherVim changes back their Vim meaning,
     and keeps its added keys.
@@ -375,7 +375,7 @@ g:mapsearchleader ~
 ------------------------------------------------------------------------------
 4.4 AUTOCOMMANDS                                    <a id="noethervim-user-autocmds" class="vimdoc-tag">*noethervim-user-autocmds*</a>
 
-Create `lua/user/autocmds.lua`. New autocommands are additive.
+Create `lua/autocmds.lua`. New autocommands are additive.
 To override a core autocmd, clear its augroup first: &gt;lua
     -- Clear a core augroup and replace it
     vim.api.nvim_create_augroup("noethervim_lastplace", &#123; clear = true &#125;)
@@ -394,7 +394,7 @@ bundle, and the summary, output and attach windows from the test
 bundle. The REPL and the watches panel do take typed expressions, but
 only in insert mode, so `q` costs nothing there beyond macro recording.
 
-`q_close` in `lua/user/config.lua` adds a filetype (`true`) or removes
+`q_close` in `lua/config.lua` adds a filetype (`true`) or removes
 one of the defaults (`false`): &gt;lua
     return &#123; q_close = &#123; oil = true, diff = false &#125; &#125;
 
@@ -430,7 +430,7 @@ NoetherVim layers settings on prose and on code buffers:
 A value of yours always wins, in every window showing the buffer: one
 set in `ftplugin/` or `after/ftplugin/`, by a `FileType` autocmd
 anywhere, by a modeline, or typed with `:setlocal` or a toggle such as
-`]os` while you edit. A global of yours in `lua/user/options.lua` wins
+`]os` while you edit. A global of yours in `lua/options.lua` wins
 for `spell`, `conceallevel` and `list`: `vim.o.spell = false` keeps
 spell off in prose too. `wrap` and `linebreak` are the exception: prose
 wraps whatever your global says, since wrapping is what makes it
@@ -442,7 +442,7 @@ value. A window's next buffer starts from your global values, not from
 the profile of the buffer it showed before.
 
 To turn both profiles off, or to move or drop one filetype, use
-`profiles` in `lua/user/config.lua`: &gt;lua
+`profiles` in `lua/config.lua`: &gt;lua
     return &#123; profiles = false &#125;
     return &#123; profiles = &#123; classes = &#123; tex = false, vimwiki = "writing" &#125; &#125; &#125;
 
@@ -476,12 +476,12 @@ layout's edge markers: `›` and `‹` where a line runs past the window, which
 Vim draws only while 'list' is on, so tabs and trailing space become visible
 with them. Prose that scrolls sideways has left the profile's assumption.
 
-A 'statuscolumn' you define in `lua/user/options.lua` is never touched. It
+A 'statuscolumn' you define in `lua/options.lua` is never touched. It
 takes over the whole column for that window, so the marker and the
 clickable glyphs below both give way to it: &gt;lua
     vim.o.statuscolumn = "%l "
 To go back to an inline 'showbreak' arrow, set both in
-`lua/user/options.lua`: &gt;lua
+`lua/options.lua`: &gt;lua
     vim.o.showbreak    = "↳"
     vim.o.statuscolumn = "%s%=%l "
 Setting 'statuscolumn' to an empty string does NOT opt out: empty means
@@ -519,7 +519,7 @@ instead, such as texlab's environments and sections. Folds start open
 A closed fold shows its first line, highlighted as usual, followed by an
 arrow and the number of lines the fold hides.
 
-A 'foldmethod' or 'foldexpr' of yours, in `lua/user/options.lua` or an
+A 'foldmethod' or 'foldexpr' of yours, in `lua/options.lua` or an
 ftplugin, is used as it is: NoetherVim only switches between its own two
 expressions. A 'foldtext' of yours draws the whole line, count included.
 A filetype with neither a tree-sitter parser nor a folding server has no
@@ -529,7 +529,7 @@ folds; to fold it by indent, in `after/ftplugin/&lt;ft&gt;.lua`: &gt;lua
 ------------------------------------------------------------------------------
 4.5 HIGHLIGHTS                                    <a id="noethervim-user-highlights" class="vimdoc-tag">*noethervim-user-highlights*</a>
 
-Create `lua/user/highlights.lua`. This file runs AFTER the colorscheme
+Create `lua/highlights.lua`. This file runs AFTER the colorscheme
 is applied, so your overrides are not wiped by the theme: &gt;lua
     vim.api.nvim_set_hl(0, "Normal", &#123; bg = "#1d2021" &#125;)
     vim.api.nvim_set_hl(0, "SnacksDashboardHeader", &#123; fg = "#89b4fa" &#125;)
@@ -539,7 +539,7 @@ Highlight tweaks: ~
 Plain `nvim_set_hl` calls are lost when you switch colorschemes. Use the
 tweak helper instead; tweaks re-apply automatically on every colorscheme
 change. This is a core feature and needs no bundle: &gt;lua
-    -- lua/user/highlights.lua
+    -- lua/highlights.lua
     require("noethervim.theme").tweak(&#123;
         Comment    = &#123; italic = true &#125;,
         CursorLine = &#123; bg = "#1a1a2e" &#125;,
@@ -561,7 +561,7 @@ Common highlight groups to tweak: ~
 ------------------------------------------------------------------------------
 4.6 CONFIG DATA TABLE                          <a id="noethervim-user-config-data" class="vimdoc-tag">*noethervim-user-config-data*</a>
 
-Create `lua/user/config.lua`. It returns a single table of values that
+Create `lua/config.lua`. It returns a single table of values that
 NoetherVim's own code reads: the colorscheme, the statusline look, the
 filetype profiles, what Tab does in the completion menu, which key sets
 to keep. Each concept has one key, and its settings sit together under
@@ -573,21 +573,21 @@ names any key it does not know, which is how a typo, or a key renamed
 in an update, shows up.
 
 Note: this file is for personal preferences. Arbitrary plugin overrides go in
-`lua/user/plugins/` instead (see <a href="#noethervim-user-plugins">|noethervim-user-plugins|</a>).
+`lua/plugins/` instead (see <a href="#noethervim-user-plugins">|noethervim-user-plugins|</a>).
 
 Which surface to reach for: ~
 
     `config.lua`        Values NoetherVim's own code branches on, with no
                       `vim.o` or plugin-`opts` home of their own.
-    `user/options.lua`  Anything with a `vim.o` / `vim.opt` equivalent.
-    `user/plugins/`     Anything a plugin exposes through `opts`, and
+    `lua/options.lua`   Anything with a `vim.o` / `vim.opt` equivalent.
+    `lua/plugins/`      Anything a plugin exposes through `opts`, and
                       turning a plugin off. Plugin options are not
                       repeated in `config.lua`; go straight to the spec.
     `vim.g.*`           Leaders and the auto-install opt-out, set in
                       `init.lua`. These hold even when `config.lua` is
                       not read (<a href="#noethervim-toggle">|noethervim-toggle|</a>).
 &gt;lua
-    -- lua/user/config.lua
+    -- lua/config.lua
     return &#123;
       colorscheme             = "gruvbox",
       colorscheme_persistence = false,
@@ -647,7 +647,7 @@ Current keys: ~
                                   Neovim. To replace them all, switch
                                   heirline off: `&#123; "rebelot/heirline.nvim",
                                   enabled = false &#125;` in
-                                  `lua/user/plugins/`.
+                                  `lua/plugins/`.
     `completion.style`              Tab-key philosophy for the
                                   completion menu: `"snippet"` (default,
                                   Tab is reserved for LuaSnip jumps),
@@ -757,17 +757,17 @@ Current keys: ~
                                   into `snippet-policy.json`
                                   (<a href="#noethervim-snippet-policy">|noethervim-snippet-policy|</a>). Delete it.
 
-See `templates/user/config.example.lua` for the annotated template.
+See `templates/config.example.lua` for the annotated template.
 
 ------------------------------------------------------------------------------
 4.7 PLUGINS                                         <a id="noethervim-user-plugins" class="vimdoc-tag">*noethervim-user-plugins*</a>
 
-Create files in `lua/user/plugins/`. Each file returns a lazy.nvim spec
+Create files in `lua/plugins/`. Each file returns a lazy.nvim spec
 table. This is where you both add new plugins and adjust the ones the
 distro already ships.
 
 To add a new plugin, write a normal lazy.nvim spec: &gt;lua
-    -- lua/user/plugins/pantran.lua
+    -- lua/plugins/pantran.lua
     return &#123;
       &#123; "potamides/pantran.nvim",
         cmd = "Pantran",
@@ -776,7 +776,7 @@ To add a new plugin, write a normal lazy.nvim spec: &gt;lua
     &#125;
 To override a plugin the distro already loads, use the EXACT same
 repository string, and lazy.nvim deep-merges `opts` tables automatically: &gt;lua
-    -- lua/user/plugins/snacks.lua
+    -- lua/plugins/snacks.lua
     return &#123;
       &#123; "folke/snacks.nvim",
         opts = &#123;
@@ -801,7 +801,7 @@ and toggle that came with it. `&#123; "&lt;lhs&gt;", false &#125;` in a plugin's
 removes one NoetherVim key that plugin brought.
 
 If you prefer keeping all keymaps in one place, set them in
-`lua/user/keymaps.lua` instead. It runs after NoetherVim's own keys, so a
+`lua/keymaps.lua` instead. It runs after NoetherVim's own keys, so a
 key there replaces one of NoetherVim's; call a plugin inside a function,
 `function() require("plugin").fn() end`, so it loads when the key is
 pressed.
@@ -814,9 +814,9 @@ that read their settings from a global instead of a setup() function
 do anywhere else. A Vimscript plugin is configured with Vim variables
 instead, and `opts` on its spec is an error. Set the variable: above
 `lazy.setup()` in `init.lua` when the plugin loads at startup, or in
-`lua/user/options.lua` when it loads later. A value you set wins over
+`lua/options.lua` when it loads later. A value you set wins over
 NoetherVim's: &gt;lua
-    -- lua/user/options.lua
+    -- lua/options.lua
     vim.g.startuptime_tries = 20
 
 Array-valued opts: ~                    <a id="noethervim-user-plugins-arrays" class="vimdoc-tag">*noethervim-user-plugins-arrays*</a>
@@ -849,7 +849,7 @@ NOTE: if you specify `config = function()` in your override spec, it
 REPLACES the upstream config function entirely. Only do this as a last
 resort.
 
-See `templates/user/plugins/example.lua` for more examples.
+See `templates/plugins/example.lua` for more examples.
 
 ------------------------------------------------------------------------------
 4.8 LSP SERVERS                                         <a id="noethervim-user-lsp" class="vimdoc-tag">*noethervim-user-lsp*</a>
@@ -870,10 +870,10 @@ the rest stay: &gt;lua
     &#125;
 `:NoetherVim override` in a distro `after/lsp/` file creates yours with a
 copy to start from. To start from lspconfig's settings alone, without
-NoetherVim's, set `lsp = &#123; lua_ls = false &#125;` in `lua/user/config.lua`.
+NoetherVim's, set `lsp = &#123; lua_ls = false &#125;` in `lua/config.lua`.
 
 To stop a server, or add one, use Neovim's own calls in
-`lua/user/options.lua`: &gt;lua
+`lua/options.lua`: &gt;lua
     vim.lsp.enable("marksman", false)
     vim.lsp.config("gleam", &#123;
       cmd = &#123; "gleam", "lsp" &#125;,
@@ -929,8 +929,8 @@ Public: ~
     require("noethervim.pick").root(buf)
     the picker verbs `files`, `grep`, `grep_word`, `recent`, `buffers`
     and `resume` (<a href="#noethervim-pick">|noethervim-pick|</a>)
-    `lua/user/config.lua` (<a href="#noethervim-user-config-data">|noethervim-user-config-data|</a>), the four hook
-    files, `lua/user/plugins/`, and Neovim's own `plugin/`,
+    `lua/config.lua` (<a href="#noethervim-user-config-data">|noethervim-user-config-data|</a>), the four hook
+    files, `lua/plugins/`, and Neovim's own `plugin/`,
     `after/plugin/`, `after/ftplugin/` and `after/lsp/`
     `vim.g.mapleader`, `vim.g.maplocalleader`, `vim.g.mapsearchleader`,
     `vim.g.noethervim_auto_install`, `vim.g.noethervim_dev`,
@@ -994,7 +994,7 @@ by hand. Open `:NoetherVim bundles` (or SearchLeader+cb) and:
               again behind a diff prompt.
     &lt;CR&gt;      Open the bundle source file (unchanged).
     &lt;C-o&gt;     Seed a user override for this bundle in
-              `user/plugins/&lt;name&gt;.lua`, listing the upstream spec's repo
+              `lua/plugins/&lt;name&gt;.lua`, listing the upstream spec's repo
               strings as commented stubs. Same as opening the source and
               running `:NoetherVim override`. See <a href="#noethervim-commands">|noethervim-commands|</a>.
     &lt;F1&gt;      List every key the picker binds. Press &lt;F1&gt; or &lt;Esc&gt; to
@@ -1059,7 +1059,7 @@ Available bundles (grouped by category): ~
     `http`           kulala.nvim HTTP/REST/gRPC/GraphQL client.
     `git`            Fugitive, Flog, Fugit2, diffview, git-conflict.
     `ai`             CodeCompanion (Anthropic, OpenAI, Gemini, Ollama, …).
-                     Default: Anthropic. Override adapter in user/plugins/.
+                     Default: Anthropic. Override adapter in lua/plugins/.
                      Requires: API key env var for cloud providers.
     `refactoring`    Extract function/variable/block.
     `octo`           GitHub PRs / issues / reviews via the `gh` CLI.
@@ -1101,7 +1101,7 @@ Available bundles (grouped by category): ~
     `obsidian`       Obsidian vault integration (obsidian.nvim).
                      Recommended: also enable the markdown bundle.
                      Name the vault in obsidian.nvim's `workspaces`: &gt;lua
-        -- lua/user/plugins/obsidian.lua
+        -- lua/plugins/obsidian.lua
         return &#123; "obsidian-nvim/obsidian.nvim", opts = &#123; workspaces = &#123;
           &#123; name = "vault", path = "~/Documents/MyVault/" &#125; &#125; &#125; &#125;
     `neorg`          .norg wiki / note-taking.
@@ -1155,7 +1155,7 @@ tool matters: a tool for a filetype (`latexmk` for tex) on the first file
 of that type, so `nvim paper.tex` says so and a `git commit` does not;
 one the whole session uses (`gh`, `tmux`) when Neovim starts with no file
 to open. It comes once a session, each session until the tool is there,
-or until `tool_warnings` in `lua/user/config.lua` silences it
+or until `tool_warnings` in `lua/config.lua` silences it
 (<a href="#noethervim-user-config-data">|noethervim-user-config-data|</a>).
 
                                                   <a id="noethervim-test-adapters" class="vimdoc-tag">*noethervim-test-adapters*</a>
@@ -1188,7 +1188,7 @@ from its language bundle, and only when both bundles are enabled:
 So `test` on its own gives you the UI and nothing to run: `:Neotest run`
 finds no tests. The `debug` bundle is arranged the same way.
 
-For a language with no bundle, append to `adapters` from `user/plugins/`,
+For a language with no bundle, append to `adapters` from `lua/plugins/`,
 using the function form of `opts`. An adapter is an object its plugin
 constructs, so the `require` has to run when neotest loads, not while specs
 are being collected: &gt;lua
@@ -1222,7 +1222,7 @@ Configuring noethervim-tex (latex bundle): ~
 The `latex` bundle includes `noethervim-tex`, which provides LaTeX snippets,
 treesitter navigation, preamble fragments and templates, figure completion,
 theorem-tag coloring, and a spell dictionary of common mathematical terms.
-Configure it via opts override in `user/plugins/`: &gt;lua
+Configure it via opts override in `lua/plugins/`: &gt;lua
     &#123; "Chiarandini/NoetherVim-tex", opts = &#123;
         preamble = &#123; folders = &#123; "preamble", "~/my/preambles/" &#125; &#125;,
         extra_snippet_paths = &#123; "~/shared-snippets/" &#125;,
@@ -1244,7 +1244,7 @@ Adding a word: ~
 possessive, which Vim does not derive for a lowercase entry and which you
 would otherwise come back and add by hand. `zG` does the same for this
 session only. Both report what they wrote, and adding a word twice does
-nothing. With `keymaps = &#123; remaps = false &#125;` in `lua/user/config.lua`
+nothing. With `keymaps = &#123; remaps = false &#125;` in `lua/config.lua`
 they are Vim's own `zg` and `zG`.
 
 Vim already accepts the capitalised and all-caps forms of a lowercase
@@ -1400,7 +1400,7 @@ What decides whether one is on comes down to six rules:
 The first InsertEnter after a new plugin brings snippets that start off or
 held back says so once, naming the collection, and how to change it.
 
-Two settings in `lua/user/config.lua` change the defaults rather than one
+Two settings in `lua/config.lua` change the defaults rather than one
 collection: &gt;lua
     snippets = &#123;
       -- A plugin's collection treated as NoetherVim's own: not off in tex,
@@ -1514,7 +1514,7 @@ written: NoetherVim's defaults apply, none of your choices do, and
 switches are refused.
 
 The first start after updating moves the old ways of keeping a choice into
-this file, once: `snippets_disabled` in `lua/user/config.lua`, the choices
+this file, once: `snippets_disabled` in `lua/config.lua`, the choices
 the picker kept per machine in `stdpath("state")`, and NoetherVim-tex's
 `snippets = &#123; conventions, acronyms &#125;` option. A notice says what moved
 and what can be deleted. None of the three is read after that.
@@ -1601,7 +1601,7 @@ accidental edits to the distribution.
     `&lt;Leader&gt;i`     (inspect)                Open init.lua for editing
 
 In `:NoetherVim files`, a file with a counterpart of yours is followed by
-it (`→ lua/user/plugins/oil.lua`), highlighted once that file exists;
+it (`→ lua/plugins/oil.lua`), highlighted once that file exists;
 `:NoetherVim override` from the source file opens it.
 
 Run `:NoetherVim status` to see which user override files are active.
@@ -1611,8 +1611,8 @@ Templates: ~
 
     SearchLeader+ct   `:NoetherVim templates`
 
-Merge the bundled `templates/user/&lt;name&gt;.example.lua` files into your config
-as `lua/user/&lt;name&gt;.lua`. The picker shows each template with `[new]` or
+Merge the bundled `templates/&lt;name&gt;.example.lua` files into your config
+as `lua/&lt;name&gt;.lua`. The picker shows each template with `[new]` or
 `[exists]` status; press `&lt;C-y&gt;` on a row to write it. A floating diff
 window shows the exact change before any file is created or overwritten:
 `y` or `&lt;CR&gt;` accepts, `n` rejects, `q` or `&lt;Esc&gt;` cancels.
@@ -1623,7 +1623,7 @@ template for.
 `&lt;CR&gt;` in the picker opens the source template read-only, so you can read
 one without copying anything.
 
-If the destination directory does not exist (e.g. `lua/user/plugins/`),
+If the destination directory does not exist (e.g. `lua/plugins/`),
 it is created on accept.
 
                                                          <a id="noethervim-guide" class="vimdoc-tag">*noethervim-guide*</a>
@@ -1687,7 +1687,7 @@ Compare your user overrides against NoetherVim defaults.
     SearchLeader+ck `:NoetherVim diff keymaps`
                     Smart picker showing all keymaps annotated with:
                     `[CORE]`: unchanged NoetherVim default
-                    `[USER]`: keymap added by your user/keymaps.lua
+                    `[USER]`: keymap added by your lua/keymaps.lua
                     `[OVERRIDE]`: core keymap you changed
                     `[DELETED]`: core keymap you removed
                     A second column names the bundle a keymap came from
@@ -1718,13 +1718,13 @@ Compare your user overrides against NoetherVim defaults.
                     Smart picker showing all tracked options (the set of
                     options NoetherVim explicitly configures) annotated with:
                     `[CORE]`: unchanged NoetherVim default
-                    `[OVERRIDE]`: option you changed in user/options.lua
+                    `[OVERRIDE]`: option you changed in lua/options.lua
 
     SearchLeader+ca `:NoetherVim diff autocmds`
                     Smart picker showing every augroup NoetherVim
                     declares, annotated with:
                     `[CORE]`: unchanged NoetherVim default
-                    `[OVERRIDE]`: augroup you replaced from `lua/user/`
+                    `[OVERRIDE]`: augroup you replaced from your config
                     `[CLEARED]`: augroup you emptied and did not refill
                     `[INACTIVE]`: not in use this session, because the
                     bundle is off or the plugin has not loaded. Expected,
@@ -1757,10 +1757,10 @@ value turns your files off too.
 Vim global (set in init.lua before lazy.setup): &gt;lua
     vim.g.noethervim_no_user = true
 When active, nothing in your config directory runs or is read except
-`init.lua` itself: no `lua/user/` file, no spec from `user/plugins/` (the
-conditional import in init.lua.example), none of your `plugin/`,
-`after/` or `ftplugin/` files, and none of your LuaSnip snippets,
-preamble library or spellfile. `:checkhealth noethervim` says so.
+`init.lua` itself: no `lua/config.lua` or hook file, no spec from
+`lua/plugins/` (the conditional import in init.lua.example), none of
+your `plugin/`, `after/` or `ftplugin/` files, and none of your LuaSnip
+snippets, preamble library or spellfile. `:checkhealth noethervim` says so.
 
 This is NOT a runtime toggle; restart Neovim to apply.
 
@@ -1775,9 +1775,9 @@ on the working directory, as `:e .` does. `:Dashboard` brings it back
 later without closing your buffers. A bundle can add an
 entry (named-sessions adds Sessions).
 
-The entries show no icons. `dashboard.icons` in `lua/user/config.lua`
+The entries show no icons. `dashboard.icons` in `lua/config.lua`
 puts them in, NoetherVim's or your own by entry key: &gt;lua
-    -- lua/user/config.lua: NoetherVim's icons
+    -- lua/config.lua: NoetherVim's icons
     return &#123; dashboard = &#123; icons = true &#125; &#125;
     -- or NoetherVim's, with your own for f and q
     return &#123; dashboard = &#123; icons = &#123; f = "F", q = "Q" &#125; &#125; &#125;
@@ -1785,7 +1785,7 @@ While it is off, no entry shows an icon, not even one you give an entry
 in your own snacks spec. See <a href="#noethervim-user-config-data">|noethervim-user-config-data|</a>.
 
 The dashboard is a snacks.nvim feature, turned off in its options: &gt;lua
-    -- lua/user/plugins/snacks.lua
+    -- lua/plugins/snacks.lua
     return &#123; "folke/snacks.nvim", opts = &#123; dashboard = &#123; enabled = false &#125; &#125; &#125;
 `nvim` then opens straight into an empty buffer.
 
@@ -1827,10 +1827,10 @@ each, at:
 The which-key popup appears 1500 ms after a prefix key. That wait is
 which-key's `delay`, and 'timeoutlen' is set to match, so the prefix is
 not abandoned before the popup shows. To shorten both: &gt;lua
-    -- lua/user/options.lua
+    -- lua/options.lua
     vim.o.timeoutlen = 500
 
-    -- lua/user/plugins/whichkey.lua
+    -- lua/plugins/whichkey.lua
     return &#123; "which-key.nvim", opts = &#123; delay = 500 &#125; &#125;
 
 Prefixes: ~
@@ -2115,14 +2115,14 @@ Neovim's own `an` / `in` grow and shrink a Visual selection by syntax node
 (|v_an|).
 
 To drop one, name it `false` on the plugin's spec: &gt;lua
-    -- lua/user/plugins/textobjects.lua
+    -- lua/plugins/textobjects.lua
     return &#123; "Chiarandini/textobjects-extras.nvim",
       keys = &#123; &#123; "ac", false &#125; &#125; &#125;
 With no `mode` it goes in every mode it has. `]i` / `[i` are
 nvim-treesitter-textobjects' motions, so they go on that plugin's spec.
 `vim.keymap.del` cannot reach a text object: the key is mapped in each
 buffer as it opens, after your keymaps file has run.
-`keymaps = &#123; textobjects = false &#125;` in lua/user/config.lua drops them all,
+`keymaps = &#123; textobjects = false &#125;` in lua/config.lua drops them all,
 and `&#123; remaps = false &#125;` drops `]i` / `[i`, which replace Vim's own. How
 they select (`lookahead`, `selection_modes`) is textobjects-extras' `opts`.
 
@@ -2130,7 +2130,7 @@ they select (`lookahead`, `selection_modes`) is textobjects-extras' `opts`.
 A text object of your own ~
 
 Map a key of yours to any capture the `textobjects` queries define, in
-`lua/user/keymaps.lua`. An assignment, which NoetherVim leaves unmapped: &gt;lua
+`lua/keymaps.lua`. An assignment, which NoetherVim leaves unmapped: &gt;lua
     vim.keymap.set(&#123; "x", "o" &#125;, "a=", function()
       require("textobjects_extras").select("@assignment.outer")
     end, &#123; desc = "an assignment" &#125;)
@@ -2263,7 +2263,7 @@ Shadowed defaults: ~
 
                                                     <a id="noethervim-semicolon" class="vimdoc-tag">*noethervim-semicolon*</a>
     Note on `;`: If you lean on `f&#123;char&#125;` / `t&#123;char&#125;` motions with `;` / `,`
-    to repeat them, revert in `lua/user/keymaps.lua`:
+    to repeat them, revert in `lua/keymaps.lua`:
 &gt;lua
     vim.keymap.set(&#123; "n", "v" &#125;, ";", ";", &#123; desc = "repeat f/t motion" &#125;)
     If you don't reach for `;` / `,` repeat often, give the swap a try.
@@ -2326,7 +2326,7 @@ These keymaps activate only in their respective filetype, except for the
     Note: SearchLeader+t lists this file's headings in a picker (markdown
     and org files too). To list your own sectioning commands, give each a
     depth in a user override: &gt;lua
-        -- lua/user/plugins/cached-headings.lua
+        -- lua/plugins/cached-headings.lua
         return &#123;
           "Chiarandini/snacks-cached-headings.nvim",
           opts = &#123; latex_headings = &#123; bonussection = 3 &#125; &#125;,
@@ -2366,7 +2366,7 @@ These keymaps activate only in their respective filetype, except for the
     Note: to go without the confirmation on small edits, set
     `skip_confirm_for_simple_edits` in a user override for oil. Open
     NoetherVim's `core/navigation/oil.lua` and run `:NoetherVim override`,
-    or write `lua/user/plugins/oil.lua` yourself: &gt;lua
+    or write `lua/plugins/oil.lua` yourself: &gt;lua
         return &#123;
           "stevearc/oil.nvim",
           opts = &#123; skip_confirm_for_simple_edits = true &#125;,
@@ -2671,7 +2671,7 @@ Customizing the statusline: ~
 
 `statusline.style` sets how heirline draws the bars; with heirline
 switched off it has no effect. &gt;lua
-    -- lua/user/config.lua
+    -- lua/config.lua
     return &#123;
       statusline = &#123;
         style = &#123;
@@ -2708,7 +2708,7 @@ switched off it has no effect. &gt;lua
     what these keys are for.
 
     Example, changing the normal-mode indicator to blue: &gt;lua
-    -- lua/user/config.lua
+    -- lua/config.lua
     return &#123;
       statusline = &#123;
         style = &#123; colors = &#123; mode_n = "#458588" &#125; &#125;,
@@ -2719,7 +2719,7 @@ Edge style ~
 
 The colored mode block at the left of the statusline (and, for some
 styles, an opening endcap on the right ruler block) follows the
-`statusline.style.edge_style` key in `lua/user/config.lua`. All glyphs come
+`statusline.style.edge_style` key in `lua/config.lua`. All glyphs come
 from the Nerd Font private use area, so a Powerline-capable terminal
 font is required.
 
@@ -2752,7 +2752,7 @@ The main bar is made of blocks with ids. NoetherVim's own are
 `diagnostics`, `busy` and `filename` on the left and `lsp`, `git` and
 `profile` on the right. Bundles add segments: `latex.compile` and
 `latex.pdfsize` (latex), `dap` (debug). `statusline.layout` in
-`lua/user/config.lua` shows, hides or moves any of them by id: &gt;lua
+`lua/config.lua` shows, hides or moves any of them by id: &gt;lua
     return &#123;
       statusline = &#123;
         layout = &#123;
@@ -2793,7 +2793,7 @@ how to move or hide it.
 Any other statusline can show a segment: `text(id)` and `visible(id)`
 from `require("noethervim.statusline")` work with heirline switched off.
 For lualine: &gt;lua
-    -- lua/user/plugins/statusline.lua
+    -- lua/plugins/statusline.lua
     return &#123;
       &#123; "rebelot/heirline.nvim", enabled = false &#125;,
       &#123; "nvim-lualine/lualine.nvim", event = "UIEnter", opts = function()
@@ -2812,7 +2812,7 @@ The `busy` block shows an animated spinner while |'busy'| is set on a
 visible buffer. A plugin spec of yours can claim it with a `busy` entry
 on NoetherVim's spec; the function answers nil to leave the slot alone,
 `true` for the plain spinner, or a table that labels it: &gt;lua
-    -- lua/user/plugins/assistant.lua
+    -- lua/plugins/assistant.lua
     local function ai()
       if not require("assistant").pending() then return nil end
       return &#123; label = "ai", hl = &#123; fg = "#c678dd", bold = true &#125;,
@@ -2866,8 +2866,8 @@ are open files. Reaching for a bufferline to manage open files often
 signals that a fuzzy-finder or |:ls| would be a more effective habit.
 That said, if you prefer a bufferline, replacing the tabline is
 straightforward. See the example in
-`templates/user/plugins/bufferline.example.lua`, or drop this into your
-`lua/user/plugins/` directory: &gt;lua
+`templates/plugins/bufferline.example.lua`, or drop this into your
+`lua/plugins/` directory: &gt;lua
     &#123; "akinsho/bufferline.nvim",
       event = "UIEnter",
       dependencies = "nvim-tree/nvim-web-devicons",
@@ -2885,7 +2885,7 @@ straightforward. See the example in
 
 The keys that find files, grep and the like each open a picker verb, and
 an engine serves the verb. snacks serves every verb unless a bundle, or
-`pick.route` in `lua/user/config.lua`, hands it to another engine.
+`pick.route` in `lua/config.lua`, hands it to another engine.
 
 Verbs: ~
     `files`        SearchLeader+ff (the cwd), SearchLeader+fp (the
@@ -2909,7 +2909,7 @@ diagnostics, colorschemes) is a snacks picker of its own, and so are the
 pickers over a fixed directory: SearchLeader+gC, gc, gs, cu and cc.
 
 Routing a verb: &gt;lua
-    -- lua/user/config.lua
+    -- lua/config.lua
     return &#123;
       pick = &#123; route = &#123; files = "fff", grep = "fff" &#125; &#125;,
     &#125;
@@ -2919,7 +2919,7 @@ to snacks, and <a href="#noethervim-health">|noethervim-health|</a> reports it. 
 shows the engine serving a verb, the engines that could, and its keys.
 
 An engine of your own: &gt;lua
-    -- lua/user/config.lua
+    -- lua/config.lua
     return &#123;
       pick = &#123;
         engines = &#123;
@@ -2959,7 +2959,7 @@ the session.</div>
                                 an option   its global value and the one
                                             here, who set each, the
                                             profile behind it, and the
-                                            line for `user/options.lua` or
+                                            line for `lua/options.lua` or
                                             `after/ftplugin/&lt;ft&gt;.lua`
                                 a command   who defines it, or the plugin
                                             it loads on first use
@@ -2979,17 +2979,17 @@ the session.</div>
                               starting point to the end of one you have,
                               showing the change as a diff for your
                               go-ahead first:
-                                a spec      `user/plugins/&lt;name&gt;.lua`
+                                a spec      `lua/plugins/&lt;name&gt;.lua`
                                 `after/lsp/`  your `after/lsp/&lt;server&gt;.lua`
-                                options     `user/options.lua`
-                                keymaps     `user/keymaps.lua`
-                                toggles     `user/keymaps.lua`
-                                autocmds    `user/autocmds.lua`
-                                highlights  `user/highlights.lua`
+                                options     `lua/options.lua`
+                                keymaps     `lua/keymaps.lua`
+                                toggles     `lua/keymaps.lua`
+                                autocmds    `lua/autocmds.lua`
+                                highlights  `lua/highlights.lua`
                                 profiles    `after/ftplugin/&lt;ft&gt;.lua`
                                 `ftplugin/`   `after/ftplugin/&lt;ft&gt;.lua`
                               For other modules (util/, sources/) a warning
-                              names `lua/user/config.lua` and `after/plugin/`
+                              names `lua/config.lua` and `after/plugin/`
                               instead.
 
                               For a plugin or bundle, the seeded file lists
@@ -3011,8 +3011,8 @@ the session.</div>
                               override was written against, and a hash of its
                               contents at that moment. The record lives in
                               `stdpath('state')/noethervim/override-base.json`,
-                              never in the override itself: files under
-                              `lua/user/` are yours to rewrite, reformat or
+                              never in the override itself: files in your
+                              config are yours to rewrite, reformat or
                               strip comments from, and a marker comment would
                               stop working the moment you did.
 
@@ -3076,7 +3076,7 @@ the session.</div>
                               gitsigns blame, and nvim-dap-virtual-text).
                               Useful for tweaking and debugging; the output
                               names the exact group so you can override it in
-                              `user/highlights.lua`.
+                              `lua/highlights.lua`.
 
 Web search command: ~                                 <a id="noethervim-web-search" class="vimdoc-tag">*noethervim-web-search*</a>
 
@@ -3121,7 +3121,7 @@ Default keybindings: ~
 
 Tab key philosophy preset: ~
                                             <a id="noethervim-completion-style" class="vimdoc-tag">*noethervim-completion-style*</a>
-Set `completion = &#123; style = ... &#125;` in `lua/user/config.lua` to switch the
+Set `completion = &#123; style = ... &#125;` in `lua/config.lua` to switch the
 entire Tab behavior without writing any keymap overrides:
 
     `"snippet"`   (default) Tab is reserved for LuaSnip jumps. Pick from
@@ -3137,17 +3137,17 @@ entire Tab behavior without writing any keymap overrides:
                 setups.
 
 Example: &gt;lua
-    -- lua/user/config.lua
+    -- lua/config.lua
     return &#123; completion = &#123; style = "supertab" &#125; &#125;
 The two philosophies people mostly go for are "supertab" and "snippet". The
 "navigate" is here mostly for users coming from older nvim-cmp configs. You
 can accept AI completion (Copilot/Codeium) using Tab in AI plugin's
-accept_word in your `lua/user/keymaps.lua` to shadow whichever preset you
+accept_word in your `lua/keymaps.lua` to shadow whichever preset you
 picked.
 
 Customizing individual keys: ~
                                            <a id="noethervim-completion-custom" class="vimdoc-tag">*noethervim-completion-custom*</a>
-Override in `user/plugins/` using opts merging. Each key maps to a list
+Override in `lua/plugins/` using opts merging. Each key maps to a list
 of actions; blink tries them in order and stops at the first that
 succeeds.
 
@@ -3190,7 +3190,7 @@ todos ~
     Supported filetypes: lua, vim, tex, python, typescript, javascript.
 
 user_config ~
-    Active only in `lua/user/config.lua`. Opening a quote after a field
+    Active only in `lua/config.lua`. Opening a quote after a field
     that takes one of a fixed set of strings lists that set:
 
         `colorscheme`    every scheme installed right now, so it grows when
@@ -3211,7 +3211,7 @@ group of sections per part of the setup:
 - Install: whether `init.lua` imports `noethervim.core`, its template
   version, `disabled_plugins` entries for a plugin NoetherVim replaces,
   and lazy.nvim spec errors
-- Configuration: `lua/user/config.lua` against its schema, the
+- Configuration: `lua/config.lua` against its schema, the
   colorscheme and where it came from, the search leader
 - Your files: which hook files ran, overrides whose upstream file changed
   (<a href="#noethervim-override-drift">|noethervim-override-drift|</a>), a `config` of yours that replaces
@@ -3251,7 +3251,7 @@ glyphs instead; if they render as boxes, the font is missing.</div>
 
 Q: How do I add a new LSP server?~
 A: Call `vim.lsp.config()` and `vim.lsp.enable()` in
-   `lua/user/options.lua`; see <a href="#noethervim-user-lsp">|noethervim-user-lsp|</a>. To have Mason
+   `lua/options.lua`; see <a href="#noethervim-user-lsp">|noethervim-user-lsp|</a>. To have Mason
    install it, add it to `ensure_installed` with a plugin override:
 &gt;lua
     &#123; "neovim/nvim-lspconfig",
@@ -3263,7 +3263,7 @@ A: Call `vim.lsp.config()` and `vim.lsp.enable()` in
 Q: How do I add a linter?~
 A: NoetherVim uses nvim-lint alongside conform.nvim. Most linting is
    provided by LSP servers; nvim-lint fills the gap for non-LSP tools.
-   Add linters via opts override in `user/plugins/`:
+   Add linters via opts override in `lua/plugins/`:
 &gt;lua
     &#123; "mfussenegger/nvim-lint",
       opts = &#123; linters_by_ft = &#123; sh = &#123; "shellcheck" &#125;, yaml = &#123; "yamllint" &#125; &#125; &#125; &#125;
@@ -3278,7 +3278,7 @@ A: `gl` opens the full text in a float; `]d` and `[d` jump to the next
 
    To let it continue over the lines below instead:
 &gt;lua
-    -- lua/user/plugins/diagnostics.lua
+    -- lua/plugins/diagnostics.lua
     return &#123;
       &#123; "rachartier/tiny-inline-diagnostic.nvim",
         opts = &#123; options = &#123; overflow = &#123; mode = "wrap" &#125; &#125; &#125; &#125;,
@@ -3289,7 +3289,7 @@ A: `gl` opens the full text in a float; `]d` and `[d` jump to the next
    For a renderer that pushes those lines down rather than covering
    them, swap in Neovim's own:
 &gt;lua
-    -- lua/user/plugins/diagnostics.lua
+    -- lua/plugins/diagnostics.lua
     return &#123;
       &#123; "rachartier/tiny-inline-diagnostic.nvim", enabled = false &#125;,
       &#123; "neovim/nvim-lspconfig",
@@ -3328,9 +3328,9 @@ A: Thirteen, out of the box and with no bundle: `lua`, `python`, `bib`,
    first use, so nothing is downloaded for a language you never open.
 
    To change one, or to add a filetype, override conform in
-   `user/plugins/`. `formatters_by_ft` is a table of arrays, so naming a
+   `lua/plugins/`. `formatters_by_ft` is a table of arrays, so naming a
    filetype replaces its list rather than adding to it: &gt;lua
-    -- lua/user/plugins/conform.lua
+    -- lua/plugins/conform.lua
     return &#123;
       &#123; "stevearc/conform.nvim",
         opts = &#123; formatters_by_ft = &#123;
@@ -3343,7 +3343,7 @@ A: Thirteen, out of the box and with no bundle: `lua`, `python`, `bib`,
 Q: Does NoetherVim format on save?~
 A: No; auto-formatting is deliberately off. Use `&lt;Leader&gt;ff` for
    explicit formatting (conform.nvim with LSP fallback). To opt into
-   save-time formatting, override conform in `user/plugins/`:
+   save-time formatting, override conform in `lua/plugins/`:
 &gt;lua
     &#123; "stevearc/conform.nvim",
       opts = &#123;
@@ -3353,7 +3353,7 @@ A: No; auto-formatting is deliberately off. Use `&lt;Leader&gt;ff` for
 Q: How do I change a picker keymap?~
 A: NoetherVim uses snacks.picker as the core UI. Default picker keymaps live
    in bundles (e.g. `bundles/languages/latex.lua`) or core plugin files (e.g.
-   `core/foundation/snacks.lua`). Override them in `user/keymaps.lua` or by
+   `core/foundation/snacks.lua`). Override them in `lua/keymaps.lua` or by
    specifying `keys` in your plugin override spec.
 
 Q: Why does my override have no effect?~
@@ -3367,7 +3367,7 @@ A: Specify `config = function(_, opts) ... end` in your override spec.
    must call the plugin's setup yourself.
 
 Q: Can I disable a plugin from core or a bundle?~
-A: Use `cond = false` (or `enabled = false`) in your `user/plugins/` spec:
+A: Use `cond = false` (or `enabled = false`) in your `lua/plugins/` spec:
 &gt;lua
     &#123; "some/plugin", cond = false &#125;
    Both work: lazy.nvim resolves these on the merged plugin (last-write-
@@ -3392,7 +3392,7 @@ A: By design. NoetherVim keeps `y` and `p` bound to Vim's unnamed
                              &lt;C-r&gt;*                   insert clipboard (built-in)
     Any mode (nvim defualt)  "*y  / "*p               unmapped register access
    To opt into the "everything through OS clipboard" default,
-   override in `lua/user/options.lua`:
+   override in `lua/options.lua`:
 &gt;lua
     vim.o.clipboard = "unnamedplus"
    Caveat: insert `&lt;C-v&gt;` shadows Vim's "insert next char literally"
@@ -3404,9 +3404,9 @@ A: By design. NoetherVim keeps `y` and `p` bound to Vim's unnamed
        sequences
 
 Q: How do I change the default colorscheme?~
-A: Set `colorscheme` in `lua/user/config.lua`:
+A: Set `colorscheme` in `lua/config.lua`:
 &gt;lua
-    -- lua/user/config.lua
+    -- lua/config.lua
     return &#123; colorscheme = "tokyonight" &#125;
    When the `colorscheme` bundle is enabled, your SearchLeader+C pick
    is persisted and takes priority over the configured default on
@@ -3418,8 +3418,8 @@ A: Writing filetypes (tex, markdown, norg, text, gitcommit, rst, typst)
    get a "writing profile" that enables wrap, linebreak, spell, and
    `conceallevel = 2`. See <a href="#noethervim-filetype-profiles">|noethervim-filetype-profiles|</a> for the
    full picture. Toggle spell per buffer with `[os` / `]os`, turn it
-   off everywhere with `vim.o.spell = false` in `lua/user/options.lua`,
-   or turn the profiles off in `lua/user/config.lua`:
+   off everywhere with `vim.o.spell = false` in `lua/options.lua`,
+   or turn the profiles off in `lua/config.lua`:
 &gt;lua
     return &#123; profiles = false &#125;
 
@@ -3447,7 +3447,7 @@ A: NoetherVim ships a fork of vim-abolish that adds context-aware
       case variants in insert mode)
    3. Coercion operators: `crs` snake_case, `crm` MixedCase,
       `crc` camelCase, `cru` UPPER_CASE, `cr-` dash-case
-   Add personal typo corrections in `lua/user/plugins/abolish.lua`.
+   Add personal typo corrections in `lua/plugins/abolish.lua`.
 
    Context gating: in code buffers, :Abolish corrections only fire when
    the cursor is inside a comment or @spell-tagged region (typical

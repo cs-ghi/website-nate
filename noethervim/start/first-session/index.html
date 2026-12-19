@@ -178,9 +178,9 @@ an oil buffer set <code dir="auto">q_close = { oil = true }</code> in <code dir=
 <p>Note Oil replaces Neovim’s default navigation buffer (that includes overriding <code dir="auto">:e .</code>). Disable the
 plugin your user files if you want the default (see the FAQ <code dir="auto">Can I disable a plugin from core or a bundle?</code>).</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="6-create-your-configuration-file">6. Create your configuration file</h2><a class="sl-anchor-link" href="#6-create-your-configuration-file"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “6. Create your configuration file”</span></a></div>
-<p>Press <code dir="auto">&lt;Space&gt;ct</code>, highlight <code dir="auto">user/config.example.lua</code>, and press <code dir="auto">&lt;C-y&gt;</code>.</p>
+<p>Press <code dir="auto">&lt;Space&gt;ct</code>, highlight <code dir="auto">lua/config.lua</code>, and press <code dir="auto">&lt;C-y&gt;</code>.</p>
 <p>A diff appears showing exactly what will be written. Press <code dir="auto">y</code> or <code dir="auto">&lt;CR&gt;</code> to
-accept it. The new <code dir="auto">lua/user/config.lua</code> opens, with every key commented out,
+accept it. The new <code dir="auto">lua/config.lua</code> opens, with every key commented out,
 so it changes nothing yet.</p>
 <p>Read it top to bottom. It is the complete list of what NoetherVim lets you
 change about its own behaviour: colorscheme, statusline shape, the Tab-key
@@ -221,7 +221,7 @@ distribution’s own source, list installed plugins, report which of your
 override files loaded, and compare your configuration against the defaults.</p>
 <hr>
 <div class="sl-heading-wrapper level-h2"><h2 id="what-you-have-now">What you have now</h2><a class="sl-anchor-link" href="#what-you-have-now"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “What you have now”</span></a></div>
-<p>A <code dir="auto">lua/user/config.lua</code> you can edit, at least one bundle enabled, and a way to answer
+<p>A <code dir="auto">lua/config.lua</code> you can edit, at least one bundle enabled, and a way to answer
 four questions without leaving the editor: <em>what is bound</em> (<code dir="auto">&lt;Space&gt;?</code>), <em>what
 can I turn on</em> (<code dir="auto">&lt;Space&gt;cb</code>), <em>what else can this do</em> (<code dir="auto">:NoetherVim</code>), and <em>is
 anything wrong</em> (<code dir="auto">:checkhealth noethervim</code>).</p>
@@ -238,10 +238,10 @@ distinction. The <a href="https://lazy.folke.io/spec">spec reference</a> is the
 authority. <code dir="auto">:help noethervim-user-plugins</code> covers the cases specific to
 overriding a plugin the distribution already configures: array-valued opts,
 the function form, adding a trigger without dropping the existing ones.</li>
-<li><strong><code dir="auto">vim.keymap.set</code>.</strong> Every line of <code dir="auto">lua/user/keymaps.lua</code> is a call to it.
+<li><strong><code dir="auto">vim.keymap.set</code>.</strong> Every line of <code dir="auto">lua/keymaps.lua</code> is a call to it.
 <code dir="auto">:help vim.keymap.set</code> is one screen.</li>
 <li><strong>Autocommands and their events.</strong> <code dir="auto">:help events</code> lists the moments
-behaviour can attach to. <code dir="auto">lua/user/autocmds.lua</code> is where it goes.</li>
+behaviour can attach to. <code dir="auto">lua/autocmds.lua</code> is where it goes.</li>
 </ul>
 <div class="sl-heading-wrapper level-h2"><h2 id="if-a-step-did-not-work">If a step did not work</h2><a class="sl-anchor-link" href="#if-a-step-did-not-work"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “If a step did not work”</span></a></div>
 <ul>
@@ -269,7 +269,7 @@ it if a default here surprised you and you want to know what it bought.</li>
 <li><code dir="auto">:NoetherVim diff keymaps</code>, <code dir="auto">diff options</code> and <code dir="auto">diff autocmds</code> show what you
 have changed relative to the defaults. This is the fastest way to check
 whether an override took effect.</li>
-<li>Your configuration lives in <code dir="auto">~/.config/nvim/lua/user/</code>. <code dir="auto">&lt;Space&gt;ct</code> writes a
+<li>Your configuration lives in <code dir="auto">~/.config/nvim/lua/</code>. <code dir="auto">&lt;Space&gt;ct</code> writes a
 starting template for each file, and <code dir="auto">:help noethervim-user-config</code> explains
 how the layering works.</li>
 </ul>
