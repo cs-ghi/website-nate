@@ -175,8 +175,10 @@ environment name you put after the colon</li>
 </li>
 </ul>
 <p>Everything above works in any LaTeX document. Two further sets ship switched
-off, because each assumes something about you rather than about LaTeX:</p>
-<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="lua"><code><div class="ec-line"><div class="code"><span style="--0:#919F9F;--1:#5F636F">-- ~/.config/nvim/lua/user/plugins/noethervim-tex.lua</span></div></div><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">return</span><span style="--0:#D6DEEB;--1:#403F53"> {</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">    </span></span><span style="--0:#D6DEEB;--1:#403F53">{ </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">Chiarandini/NoetherVim-tex</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#C5E478;--1:#3B61B0">opts</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#7FDBCA;--1:#096E72">=</span><span style="--0:#D6DEEB;--1:#403F53"> { </span><span style="--0:#C5E478;--1:#3B61B0">snippets</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#7FDBCA;--1:#096E72">=</span><span style="--0:#D6DEEB;--1:#403F53"> { </span><span style="--0:#C5E478;--1:#3B61B0">conventions</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#7FDBCA;--1:#096E72">=</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">true</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--0:#C5E478;--1:#3B61B0">acronyms</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#7FDBCA;--1:#096E72">=</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">true</span><span style="--0:#D6DEEB;--1:#403F53"> } },</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">    </span></span><span style="--0:#D6DEEB;--1:#403F53">},</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="-- ~/.config/nvim/lua/user/plugins/noethervim-tex.luareturn {    { &quot;Chiarandini/NoetherVim-tex&quot;,      opts = { snippets = { conventions = true, acronyms = true } },    },}"><div></div></button></div></figure></div>
+off, because each assumes something about you rather than about LaTeX. To
+switch one on, open the snippet picker (<code dir="auto">&lt;Space&gt;cs</code>), press <code dir="auto">&lt;A-c&gt;</code> for the
+collections view, and press <code dir="auto">&lt;C-y&gt;</code> on <code dir="auto">NoetherVim-tex/conventions</code> or
+<code dir="auto">NoetherVim-tex/acronyms</code>:</p>
 <ul>
 <li><code dir="auto">conventions</code>: the theorem family as <code dir="auto">:thm</code>, <code dir="auto">:defn</code>, <code dir="auto">:prop</code>, <code dir="auto">:lem</code>,
 <code dir="auto">:cor</code>, <code dir="auto">:example</code>, <code dir="auto">:exercise</code> and <code dir="auto">:box</code>. They emit
@@ -187,8 +189,9 @@ out.</li>
 equivalent” and <code dir="auto">wlog</code>, <code dir="auto">wrt</code>, <code dir="auto">ftsoc</code>, <code dir="auto">SES</code> and <code dir="auto">iff</code> do the same. No
 preamble needed; it is off because it is one writer’s vocabulary.</li>
 </ul>
-<p>Open <code dir="auto">:NoetherVim plugins</code>, pick <code dir="auto">noethervim-tex</code>, and browse <code dir="auto">LuaSnip/tex/</code>
-for the always-on catalog and <code dir="auto">snippets/</code> for the two switchable sets.
+<p><code dir="auto">&lt;CR&gt;</code> on a set in the collections view lists its snippets before you switch
+it on, and <code dir="auto">&lt;Space&gt;es</code> opens the files themselves: <code dir="auto">LuaSnip/tex/</code> holds the
+always-on catalog and <code dir="auto">snippets/</code> the two switchable sets.
 Context detection (math zone versus text zone versus tikz) means snippets only
 fire where they make sense.</p>
 <div class="sl-heading-wrapper level-h3"><h3 id="preamble">Preamble</h3><a class="sl-anchor-link" href="#preamble"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Preamble”</span></a></div>
@@ -328,8 +331,8 @@ outside your config directory:</p>
 by overriding img-clip’s <code dir="auto">tex</code> filetype entry in
 <code dir="auto">~/.config/nvim/lua/user/plugins/</code>.</p>
 <p><strong>Add your own snippets.</strong> LuaSnip files in <code dir="auto">LuaSnip/tex/</code> inside your config
-directory are picked up alongside the bundle’s. This is the usual way to grow
-a personal notation set.</p>
+directory are picked up alongside the bundle’s, and win over its snippets when
+a trigger is the same. This is the usual way to grow a personal notation set.</p>
 <p>To find the file behind any of these, open <code dir="auto">:NoetherVim bundles</code>, select
 <code dir="auto">latex</code>, and press <code dir="auto">&lt;C-o&gt;</code>. That seeds an override file listing every plugin
 the bundle declares, so you can uncomment the one you want to change.</p>
