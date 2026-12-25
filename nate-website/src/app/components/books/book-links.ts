@@ -11,7 +11,6 @@
 // (EYNTKA-Probability.pdf), and GitHub Pages is case-sensitive.
 
 const CURATED_LINKS: string[] = [
-  '././assets/pdfs/books/EYNTKA-Algebra.pdf',
   '././assets/pdfs/books/EYNTKA-core-algebra.pdf',
   '././assets/pdfs/books/EYNTKA-commutative-algebra.pdf',
   '././assets/pdfs/books/EYNTKA-classical-algebraic-geometry.pdf',

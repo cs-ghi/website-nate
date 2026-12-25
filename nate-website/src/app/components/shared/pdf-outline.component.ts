@@ -230,8 +230,8 @@ export class PdfOutlineComponent implements OnChanges {
 
   // The printed number is what the page itself shows, what the book's own
   // contents page lists, and what the search index stores — but it differs from
-  // the physical page wherever a book has front matter (in EYNTKA-Algebra
-  // "II Rings" is physical 327, printed 253). The toolbar's page navigator still
+  // the physical page wherever a book has front matter (in EYNTKA_algGeo
+  // "Sheaves" is physical 77, printed 1). The toolbar's page navigator still
   // counts physical pages, so spell both out.
   pageTooltip(node: OutlineNode): string {
     if (node.page == null) return node.title;

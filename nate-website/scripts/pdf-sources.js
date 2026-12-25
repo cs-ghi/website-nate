@@ -58,7 +58,6 @@ const TRACKED = {
   'blogs/what_is_complex.pdf': 'blogs/whatIsComplex/what_is_complex.pdf',
 
   // --- books: sources in academic/textbooks/<book>/ -------------------------
-  'books/EYNTKA-Algebra.pdf': 'textbooks/algebra/EYNTKA-Algebra.pdf',
   'books/EYNTKA-Probability.pdf': 'textbooks/probability/EYNTKA-probability.pdf',
   'books/EYNTKA-algebraic-k-theory.pdf':
     'textbooks/algebraic-k-theory/EYNTKA-algebraic-k-theory.pdf',

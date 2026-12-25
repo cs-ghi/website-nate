@@ -11,7 +11,7 @@ import { chromium } from 'playwright-core';
 import { findBrowser } from './browser.mjs';
 
 const BASE = process.env['SMOKE_URL'] || 'http://localhost:4200';
-const BOOK = 'assets/pdfs/books/EYNTKA-Algebra.pdf';
+const BOOK = 'assets/pdfs/books/EYNTKA_algGeo.pdf';
 
 let pass = 0, fail = 0;
 const chk = (name, ok, detail = '') => {
@@ -69,16 +69,16 @@ for (const path of ROUTES) {
   const errs = [];
   p.on('console', m => m.type() === 'error' && errs.push(m.text().split('\n')[0]));
   await p.addInitScript(() => localStorage.setItem('reader.outline.open', '1'));
-  await p.goto(`${BASE}/pdf-viewer?src=${BOOK}&name=Algebra`, { waitUntil: 'domcontentloaded' });
+  await p.goto(`${BASE}/pdf-viewer?src=${BOOK}&name=AlgGeo`, { waitUntil: 'domcontentloaded' });
   await p.waitForSelector('.outline-toggle', { timeout: 120000 });
   await p.waitForTimeout(1500);
 
   chk('reader: outline built', (await p.locator('.outline-row').count()) > 5);
-  chk('reader: page count', (await p.locator('.page-total').textContent()).includes('2053'));
+  chk('reader: page count', (await p.locator('.page-total').textContent()).includes('1160'));
   chk('reader: printed page label',
-      (await p.locator('.outline-row[data-level="0"] .outline-page').nth(3).textContent()).trim() === '253');
+      (await p.locator('.outline-row[data-level="0"] .outline-page').nth(3).textContent()).trim() === '1');
 
-  await p.fill('.outline-filter-input', 'divisible');
+  await p.fill('.outline-filter-input', 'serre duality');
   await p.waitForTimeout(500);
   await p.locator('.outline-link').first().click();
   await p.waitForTimeout(1800);
@@ -87,7 +87,7 @@ for (const path of ROUTES) {
   // but dropped on 6.x for long jumps — see goToDestination in
   // pdf-document.component.ts. Asserting the page keeps this honest rather than
   // green-by-weakening.
-  chk('reader: TOC -> destination page', a?.p === 695, JSON.stringify(a));
+  chk('reader: TOC -> destination page', a?.p === 810, JSON.stringify(a));
 
   for (const s of ['last', 'last', 'first', 'first']) {
     await p.click(`.zoom-controls button:${s}-child`);
@@ -144,7 +144,7 @@ for (const path of ROUTES) {
                { waitUntil: 'domcontentloaded' });
   await p.waitForSelector('.outline-toggle', { timeout: 120000 });
   await p.waitForTimeout(2500);
-  chk('deep link ?loc=', (await p.evaluate(() => document.querySelector('.page-input').value)) === '17');
+  chk('deep link ?loc=', (await p.evaluate(() => document.querySelector('.page-input').value)) === '19');
   await p.close();
 }
 
