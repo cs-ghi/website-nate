@@ -1,13 +1,5 @@
 [
   {
-    "kind": "unmapped-dir",
-    "severity": "warn",
-    "message": "Directory 'tmp' has no codename (add it to overlay.yaml 'dirs:').",
-    "refs": [
-      "tmp"
-    ]
-  },
-  {
     "kind": "phantom-node",
     "severity": "info",
     "message": "'NatePadicHodge' is planned (cited/registered but has no folder yet).",
@@ -16,40 +8,11 @@
     ]
   },
   {
-    "kind": "unknown-codename",
-    "severity": "error",
-    "message": "\\cite{NateBirationalGeometry} resolves to no known book. Fix the citation or add an alias/registry entry.",
+    "kind": "phantom-node",
+    "severity": "info",
+    "message": "'NateBirationalGeometry' is planned (cited/registered but has no folder yet).",
     "refs": [
-      "NateBirationalGeometry",
-      "algebraic-geometry/EYNTKA_algGeo.tex"
-    ]
-  },
-  {
-    "kind": "unknown-codename",
-    "severity": "error",
-    "message": "\\cite{NateDerivedAlgGeo} resolves to no known book. Fix the citation or add an alias/registry entry.",
-    "refs": [
-      "NateDerivedAlgGeo",
-      "algebraic-geometry/EYNTKA_algGeo.tex"
-    ]
-  },
-  {
-    "kind": "unknown-codename",
-    "severity": "error",
-    "message": "\\cite{NateAlgNum} resolves to no known book. Fix the citation or add an alias/registry entry.",
-    "refs": [
-      "NateAlgNum",
-      "algebraic-geometry/drafts/INTRO-PROPOSAL-2026-12-04-author-edit.tex"
-    ]
-  },
-  {
-    "kind": "unknown-codename",
-    "severity": "error",
-    "message": "\\cite{NateStableHomotopy} resolves to no known book. Fix the citation or add an alias/registry entry.",
-    "refs": [
-      "NateStableHomotopy",
-      "algebraic-topology/EYNTKA-algebraic-topology.tex",
-      "differential-topology/EYNTKA-differential-topology.tex"
+      "NateBirationalGeometry"
     ]
   },
   {
@@ -58,6 +21,22 @@
     "message": "'NateModularForms' is planned (cited/registered but has no folder yet).",
     "refs": [
       "NateModularForms"
+    ]
+  },
+  {
+    "kind": "phantom-node",
+    "severity": "info",
+    "message": "'NateStableHomotopy' is planned (cited/registered but has no folder yet).",
+    "refs": [
+      "NateStableHomotopy"
+    ]
+  },
+  {
+    "kind": "phantom-node",
+    "severity": "info",
+    "message": "'NateAutomorphicForms' is planned (cited/registered but has no folder yet).",
+    "refs": [
+      "NateAutomorphicForms"
     ]
   },
   {
@@ -95,9 +74,9 @@
   {
     "kind": "phantom-node",
     "severity": "info",
-    "message": "'NateHigherToposTheory' is planned (cited/registered but has no folder yet).",
+    "message": "'NatePadicGroups' is planned (cited/registered but has no folder yet).",
     "refs": [
-      "NateHigherToposTheory"
+      "NatePadicGroups"
     ]
   },
   {
@@ -106,6 +85,22 @@
     "message": "'NateRealReductiveGroups' is planned (cited/registered but has no folder yet).",
     "refs": [
       "NateRealReductiveGroups"
+    ]
+  },
+  {
+    "kind": "phantom-node",
+    "severity": "info",
+    "message": "'NateHigherToposTheory' is planned (cited/registered but has no folder yet).",
+    "refs": [
+      "NateHigherToposTheory"
+    ]
+  },
+  {
+    "kind": "phantom-node",
+    "severity": "info",
+    "message": "'NatePadicLanglands' is planned (cited/registered but has no folder yet).",
+    "refs": [
+      "NatePadicLanglands"
     ]
   },
   {
@@ -125,15 +120,6 @@
     ]
   },
   {
-    "kind": "unknown-codename",
-    "severity": "error",
-    "message": "\\cite{NateX} resolves to no known book. Fix the citation or add an alias/registry entry.",
-    "refs": [
-      "NateX",
-      "symplectic-geometry/EYNTKA-symplectic-geometry.tex"
-    ]
-  },
-  {
     "kind": "phantom-node",
     "severity": "info",
     "message": "'NateGR' is planned (cited/registered but has no folder yet).",
@@ -147,14 +133,6 @@
     "message": "'NateSpinGeometry' is planned (cited/registered but has no folder yet).",
     "refs": [
       "NateSpinGeometry"
-    ]
-  },
-  {
-    "kind": "phantom-node",
-    "severity": "info",
-    "message": "'NateAutomorphicForms' is planned (cited/registered but has no folder yet).",
-    "refs": [
-      "NateAutomorphicForms"
     ]
   },
   {
@@ -216,14 +194,6 @@
   {
     "kind": "phantom-node",
     "severity": "info",
-    "message": "'NatePadicGroups' is planned (cited/registered but has no folder yet).",
-    "refs": [
-      "NatePadicGroups"
-    ]
-  },
-  {
-    "kind": "phantom-node",
-    "severity": "info",
     "message": "'NateTraceFormula' is planned (cited/registered but has no folder yet).",
     "refs": [
       "NateTraceFormula"
@@ -272,14 +242,6 @@
   {
     "kind": "phantom-node",
     "severity": "info",
-    "message": "'NatePadicLanglands' is planned (cited/registered but has no folder yet).",
-    "refs": [
-      "NatePadicLanglands"
-    ]
-  },
-  {
-    "kind": "phantom-node",
-    "severity": "info",
     "message": "'NateGeometrizedLanglands' is planned (cited/registered but has no folder yet).",
     "refs": [
       "NateGeometrizedLanglands"
@@ -319,6 +281,15 @@
     "refs": [
       "NatePerverseSheaves",
       "NateHigherCategoryTheory"
+    ]
+  },
+  {
+    "kind": "unsupported-edge",
+    "severity": "info",
+    "message": "Overlay coreq (NateCategoryTheory -> NateStoneDuality) is manual, no backing \\cite found.",
+    "refs": [
+      "NateCategoryTheory",
+      "NateStoneDuality"
     ]
   },
   {
@@ -369,19 +340,19 @@
   {
     "kind": "unsupported-edge",
     "severity": "info",
-    "message": "Overlay prereq (NateLinAlg -> NateODE) is manual, no backing \\cite found.",
+    "message": "Overlay prereq (NateCalculus -> NateCalcOnManifolds) is manual, no backing \\cite found.",
     "refs": [
-      "NateLinAlg",
-      "NateODE"
+      "NateCalculus",
+      "NateCalcOnManifolds"
     ]
   },
   {
     "kind": "unsupported-edge",
     "severity": "info",
-    "message": "Overlay prereq (NateCalculus -> NateCalcOnManifolds) is manual, no backing \\cite found.",
+    "message": "Overlay prereq (NateCalculus -> NateDiffTop) is manual, no backing \\cite found.",
     "refs": [
       "NateCalculus",
-      "NateCalcOnManifolds"
+      "NateDiffTop"
     ]
   },
   {
@@ -513,15 +484,6 @@
   {
     "kind": "unsupported-edge",
     "severity": "info",
-    "message": "Overlay prereq (NateCommAlg -> NateAlgNumberTheory) is manual, no backing \\cite found.",
-    "refs": [
-      "NateCommAlg",
-      "NateAlgNumberTheory"
-    ]
-  },
-  {
-    "kind": "unsupported-edge",
-    "severity": "info",
     "message": "Overlay prereq (NateLogic -> NateToposTheory) is manual, no backing \\cite found.",
     "refs": [
       "NateLogic",
@@ -553,6 +515,69 @@
     "refs": [
       "NateSetTheory",
       "NateToposTheory"
+    ]
+  },
+  {
+    "kind": "unsupported-edge",
+    "severity": "info",
+    "message": "Overlay prereq (NatePrelim -> NateStoneDuality) is manual, no backing \\cite found.",
+    "refs": [
+      "NatePrelim",
+      "NateStoneDuality"
+    ]
+  },
+  {
+    "kind": "unsupported-edge",
+    "severity": "info",
+    "message": "Overlay prereq (NateTopology -> NateStoneDuality) is manual, no backing \\cite found.",
+    "refs": [
+      "NateTopology",
+      "NateStoneDuality"
+    ]
+  },
+  {
+    "kind": "unsupported-edge",
+    "severity": "info",
+    "message": "Overlay prereq (NateStoneDuality -> NateToposTheory) is manual, no backing \\cite found.",
+    "refs": [
+      "NateStoneDuality",
+      "NateToposTheory"
+    ]
+  },
+  {
+    "kind": "unsupported-edge",
+    "severity": "info",
+    "message": "Overlay prereq (NateAlgNumberTheory -> NateFunctionFields) is manual, no backing \\cite found.",
+    "refs": [
+      "NateAlgNumberTheory",
+      "NateFunctionFields"
+    ]
+  },
+  {
+    "kind": "unsupported-edge",
+    "severity": "info",
+    "message": "Overlay prereq (NateLocalFieldTheory -> NateFunctionFields) is manual, no backing \\cite found.",
+    "refs": [
+      "NateLocalFieldTheory",
+      "NateFunctionFields"
+    ]
+  },
+  {
+    "kind": "unsupported-edge",
+    "severity": "info",
+    "message": "Overlay prereq (NateCommAlg -> NateFunctionFields) is manual, no backing \\cite found.",
+    "refs": [
+      "NateCommAlg",
+      "NateFunctionFields"
+    ]
+  },
+  {
+    "kind": "unsupported-edge",
+    "severity": "info",
+    "message": "Overlay prereq (NateCoreAlgebra -> NateFunctionFields) is manual, no backing \\cite found.",
+    "refs": [
+      "NateCoreAlgebra",
+      "NateFunctionFields"
     ]
   },
   {
@@ -639,6 +664,15 @@
   {
     "kind": "unsupported-edge",
     "severity": "info",
+    "message": "Overlay prereq (NateGeoRepTheory -> NateLanglandsGL2) is manual, no backing \\cite found.",
+    "refs": [
+      "NateGeoRepTheory",
+      "NateLanglandsGL2"
+    ]
+  },
+  {
+    "kind": "unsupported-edge",
+    "severity": "info",
     "message": "Overlay prereq (NateRiemannianGeometry -> NateGR) is manual, no backing \\cite found.",
     "refs": [
       "NateRiemannianGeometry",
@@ -670,6 +704,15 @@
     "refs": [
       "NateNonlinearWave",
       "NateGeometricAnalysis"
+    ]
+  },
+  {
+    "kind": "unsupported-edge",
+    "severity": "info",
+    "message": "Overlay prereq (NateCoreAlgebra -> NateUnstableMotivic) is manual, no backing \\cite found.",
+    "refs": [
+      "NateCoreAlgebra",
+      "NateUnstableMotivic"
     ]
   },
   {
@@ -1120,176 +1163,6 @@
     "refs": [
       "NateMetricFunctionSpaces",
       "NateHarmonicAnalysis"
-    ]
-  },
-  {
-    "kind": "heavy-reference",
-    "severity": "info",
-    "message": "NateAlgGeo -> NateModuliStacks is cited in 8 files but is still a 'reference'; consider promoting to prereq.",
-    "refs": [
-      "NateAlgGeo",
-      "NateModuliStacks"
-    ]
-  },
-  {
-    "kind": "heavy-reference",
-    "severity": "info",
-    "message": "NateAlgGeo -> NateComplexAnalysis is cited in 3 files but is still a 'reference'; consider promoting to prereq.",
-    "refs": [
-      "NateAlgGeo",
-      "NateComplexAnalysis"
-    ]
-  },
-  {
-    "kind": "heavy-reference",
-    "severity": "info",
-    "message": "NateAlgGeo -> NateEtaleCohomology is cited in 9 files but is still a 'reference'; consider promoting to prereq.",
-    "refs": [
-      "NateAlgGeo",
-      "NateEtaleCohomology"
-    ]
-  },
-  {
-    "kind": "heavy-reference",
-    "severity": "info",
-    "message": "NateAlgGeo -> NateIntersectionTheory is cited in 3 files but is still a 'reference'; consider promoting to prereq.",
-    "refs": [
-      "NateAlgGeo",
-      "NateIntersectionTheory"
-    ]
-  },
-  {
-    "kind": "heavy-reference",
-    "severity": "info",
-    "message": "NateAlgGeo -> NateGaloisCohom is cited in 5 files but is still a 'reference'; consider promoting to prereq.",
-    "refs": [
-      "NateAlgGeo",
-      "NateGaloisCohom"
-    ]
-  },
-  {
-    "kind": "heavy-reference",
-    "severity": "info",
-    "message": "NateAlgGeo -> NateToposTheory is cited in 3 files but is still a 'reference'; consider promoting to prereq.",
-    "refs": [
-      "NateAlgGeo",
-      "NateToposTheory"
-    ]
-  },
-  {
-    "kind": "heavy-reference",
-    "severity": "info",
-    "message": "NateAnalyticNumTheory -> NateCFT is cited in 9 files but is still a 'reference'; consider promoting to prereq.",
-    "refs": [
-      "NateAnalyticNumTheory",
-      "NateCFT"
-    ]
-  },
-  {
-    "kind": "heavy-reference",
-    "severity": "info",
-    "message": "NateCommAlg -> NateHomologicalAlg is cited in 3 files but is still a 'reference'; consider promoting to prereq.",
-    "refs": [
-      "NateCommAlg",
-      "NateHomologicalAlg"
-    ]
-  },
-  {
-    "kind": "heavy-reference",
-    "severity": "info",
-    "message": "NateCommAlg -> NateClassicalAlgGeo is cited in 7 files but is still a 'reference'; consider promoting to prereq.",
-    "refs": [
-      "NateCommAlg",
-      "NateClassicalAlgGeo"
-    ]
-  },
-  {
-    "kind": "heavy-reference",
-    "severity": "info",
-    "message": "NateCoreAlgebra -> NateAlgGeo is cited in 3 files but is still a 'reference'; consider promoting to prereq.",
-    "refs": [
-      "NateCoreAlgebra",
-      "NateAlgGeo"
-    ]
-  },
-  {
-    "kind": "heavy-reference",
-    "severity": "info",
-    "message": "NateEtaleCohomology -> NateModuliStacks is cited in 8 files but is still a 'reference'; consider promoting to prereq.",
-    "refs": [
-      "NateEtaleCohomology",
-      "NateModuliStacks"
-    ]
-  },
-  {
-    "kind": "heavy-reference",
-    "severity": "info",
-    "message": "NateEtaleCohomology -> NatePerverseSheaves is cited in 3 files but is still a 'reference'; consider promoting to prereq.",
-    "refs": [
-      "NateEtaleCohomology",
-      "NatePerverseSheaves"
-    ]
-  },
-  {
-    "kind": "heavy-reference",
-    "severity": "info",
-    "message": "NateEtaleCohomology -> NateUnstableMotivic is cited in 3 files but is still a 'reference'; consider promoting to prereq.",
-    "refs": [
-      "NateEtaleCohomology",
-      "NateUnstableMotivic"
-    ]
-  },
-  {
-    "kind": "heavy-reference",
-    "severity": "info",
-    "message": "NateEtaleCohomology -> NateIntersectionTheory is cited in 3 files but is still a 'reference'; consider promoting to prereq.",
-    "refs": [
-      "NateEtaleCohomology",
-      "NateIntersectionTheory"
-    ]
-  },
-  {
-    "kind": "heavy-reference",
-    "severity": "info",
-    "message": "NateEtaleCohomology -> NateHodgeTheory is cited in 7 files but is still a 'reference'; consider promoting to prereq.",
-    "refs": [
-      "NateEtaleCohomology",
-      "NateHodgeTheory"
-    ]
-  },
-  {
-    "kind": "heavy-reference",
-    "severity": "info",
-    "message": "NateEtaleCohomology -> NateEllipticCurves is cited in 6 files but is still a 'reference'; consider promoting to prereq.",
-    "refs": [
-      "NateEtaleCohomology",
-      "NateEllipticCurves"
-    ]
-  },
-  {
-    "kind": "heavy-reference",
-    "severity": "info",
-    "message": "NateEtaleCohomology -> NateCFT is cited in 3 files but is still a 'reference'; consider promoting to prereq.",
-    "refs": [
-      "NateEtaleCohomology",
-      "NateCFT"
-    ]
-  },
-  {
-    "kind": "heavy-reference",
-    "severity": "info",
-    "message": "NateHigherCategoryTheory -> NateHigherToposTheory is cited in 3 files but is still a 'reference'; consider promoting to prereq.",
-    "refs": [
-      "NateHigherCategoryTheory",
-      "NateHigherToposTheory"
-    ]
-  },
-  {
-    "kind": "unsupported-edge",
-    "severity": "warn",
-    "message": "layout.tiers 'Specialization' lists unknown book 'NateStableHomotopy'.",
-    "refs": [
-      "NateStableHomotopy"
     ]
   },
   {
