@@ -340,15 +340,6 @@
   {
     "kind": "unsupported-edge",
     "severity": "info",
-    "message": "Overlay prereq (NateCalculus -> NateCalcOnManifolds) is manual, no backing \\cite found.",
-    "refs": [
-      "NateCalculus",
-      "NateCalcOnManifolds"
-    ]
-  },
-  {
-    "kind": "unsupported-edge",
-    "severity": "info",
     "message": "Overlay prereq (NateCalculus -> NateDiffTop) is manual, no backing \\cite found.",
     "refs": [
       "NateCalculus",
@@ -1168,9 +1159,8 @@
   {
     "kind": "tier-unassigned",
     "severity": "info",
-    "message": "Tier inherited from prerequisites for: NateCalcOnManifolds, NateComplexAnalyticGeometry, NateGeometricMeasureTheory, NateGraphTheory, NateHigherToposTheory, NateHomotopyTypeTheory, NateLLM, NateMetricFunctionSpaces, NateSetTheory, NateToposTheory. Add to overlay layout.tiers to curate.",
+    "message": "Tier inherited from prerequisites for: NateComplexAnalyticGeometry, NateGeometricMeasureTheory, NateGraphTheory, NateHigherToposTheory, NateHomotopyTypeTheory, NateLLM, NateMetricFunctionSpaces, NateSetTheory, NateToposTheory. Add to overlay layout.tiers to curate.",
     "refs": [
-      "NateCalcOnManifolds",
       "NateComplexAnalyticGeometry",
       "NateGeometricMeasureTheory",
       "NateGraphTheory",
