@@ -110,7 +110,7 @@ License:  MIT</div><div class="vimdoc-reference">CONTENTS                       
 <div class="vimdoc-reference"><a id="noethervim" class="vimdoc-tag">*noethervim*</a> <a id="neothervim" class="vimdoc-tag">*neothervim*</a>
 
 NoetherVim is an opinionated Neovim distribution built on lazy.nvim. It
-ships sensible defaults, 30+ core plugins, and 43 opt-in bundles, with a
+ships sensible defaults, 30+ core plugins, and 42 opt-in bundles, with a
 user configuration system that survives upstream updates.
 
 This help file covers in-editor usage and reference. For design rationale,
@@ -210,11 +210,12 @@ Stage 3 is mostly a lazy-loaded plugin's `config` running the first time
 the plugin loads. Where that `config` is NoetherVim's and sets an option,
 a global mapping or a command, it first checks whether you set it, and
 keeps yours if so: a `timeoutlen` from `lua/options.lua` survives
-which-key loading.
+which-key loading. The extra commands (`:Redir`, `:Search`, ...) leave one
+of yours by the same name alone too.
 
 Keys work the same way without waiting for stage 3. Every key NoetherVim
-maps, a lazily loaded plugin's included, is mapped in stage 2, before
-`lua/keymaps.lua`, and nothing maps it again when the plugin loads. A
+maps globally, a lazily loaded plugin's included, is mapped in stage 2,
+before `lua/keymaps.lua`, and nothing maps it again when the plugin loads. A
 `vim.keymap.set` or `vim.keymap.del` there lasts for the session. The
 plugins NoetherVim configures make none of their own default mappings
 over yours: most have them switched off, and the keys NoetherVim wants
@@ -326,16 +327,11 @@ keys NoetherVim maps in a buffer later (for a filetype, a language server,
 the writing profile, or the code text objects) leave a key alone when a
 mapping of yours is on it, global or in that buffer. A mapping is yours
 when your config makes it: a file of yours such as this one, a Lua
-function written in your config, or a plugin spec's `keys`. A global
-mapping that a plugin you added makes is yours too, when NoetherVim can
-tell it is that plugin's: one to a Lua function, or one made by the
-plugin's own Vimscript. A string mapping a Lua plugin makes while it
-starts (mini.nvim's modules map so) is marked only with `init.lua`'s id,
-which every plugin set up at startup shares, so it is not; nor is one a
-plugin NoetherVim brings makes, such as snacks' `ii`. A key NoetherVim
-maps in a buffer does not exist yet when this file runs, so
-`vim.keymap.del` cannot remove it; take it away with one of these two,
-which work for every key:
+function written in your config, or a plugin spec's `keys`. A key a plugin
+maps by itself does not count, so to keep one in those buffers too, put it
+in the plugin's `keys` or map it here. A key NoetherVim maps in a buffer
+does not exist yet when this file runs, so `vim.keymap.del` cannot remove
+it; take it away with one of these two, which work for every key:
 
   - On the spec of the plugin the key belongs to, from `lua/plugins/`,
     in lazy.nvim's own form: &gt;lua
@@ -616,8 +612,10 @@ Current keys: ~
                                   is not installed warns on startup and
                                   falls back to gruvbox.
     `colorscheme_persistence`       If true, restore the colorscheme last
-                                  picked with SearchLeader+C, in
-                                  preference to `colorscheme` above. Set
+                                  picked with SearchLeader+C or set with
+                                  |:colorscheme|, in preference to
+                                  `colorscheme` above, until you change
+                                  that one: the later choice wins. Set
                                   false to make `colorscheme`
                                   authoritative. Default: true.
                                   `:checkhealth noethervim` reports which
@@ -822,28 +820,24 @@ NoetherVim's: &gt;lua
 Array-valued opts: ~                    <a id="noethervim-user-plugins-arrays" class="vimdoc-tag">*noethervim-user-plugins-arrays*</a>
 
 `vim.tbl_deep_extend` (the function lazy.nvim uses to merge `opts`) does
-NOT extend sequential arrays; it REPLACES them. Keys like
-`ensure_installed` (Mason / treesitter), `formatters_by_ft.&lt;ft&gt;` (conform),
-and `linters_by_ft.&lt;ft&gt;` (nvim-lint) all behave this way.
+NOT extend sequential arrays; it REPLACES them, as in
+`formatters_by_ft.&lt;ft&gt;` (conform) and `linters_by_ft.&lt;ft&gt;` (nvim-lint).
 
-Two patterns to extend an array key without replacing it: &gt;lua
+The lists of things to install are the exception, and yours ADDS to them:
+`ensure_installed` (nvim-lspconfig, nvim-treesitter), `mason_install`
+(conform, nvim-lint, nvim-dap), `servers` (nvim-lspconfig) and `adapters`
+(neotest). &gt;lua
 
-    -- Pattern 1: list the full set you want.
-    -- (you must track upstream additions yourself.)
-    &#123; "neovim/nvim-lspconfig",
-      opts = &#123; ensure_installed = &#123; "lua_ls", "basedpyright", "gopls" &#125; &#125; &#125;
+    -- Adds gopls to what NoetherVim and your bundles install.
+    &#123; "neovim/nvim-lspconfig", opts = &#123; ensure_installed = &#123; "gopls" &#125; &#125; &#125;
 
-    -- Pattern 2: opts as a function, mutating in place.
-    -- Picks up upstream additions automatically; preferred when the
-    -- upstream list is long or distro-maintained.
-    &#123; "neovim/nvim-lspconfig",
+    -- `opts` as a function gets the merged table, to change in place: the
+    -- way to add to a list that is replaced, or to shorten one of those.
+    &#123; "stevearc/conform.nvim",
       opts = function(_, opts)
-        opts.ensure_installed = opts.ensure_installed or &#123;&#125;
-        table.insert(opts.ensure_installed, "gopls")
+        table.insert(opts.formatters_by_ft.lua, "trim_whitespace")
+        opts.mason_install = &#123; "stylua" &#125;
       end &#125;
-Pattern 2 receives the resolved upstream `opts` table as the second
-argument. Mutating it (rather than returning a new table) lets you append
-your entries at runtime.
 
 NOTE: if you specify `config = function()` in your override spec, it
 REPLACES the upstream config function entirely. Only do this as a last
@@ -868,6 +862,10 @@ the rest stay: &gt;lua
         Lua = &#123; workspace = &#123; library = &#123; "/my/custom/lib" &#125; &#125; &#125;,
       &#125;,
     &#125;
+basedpyright's type checking is set to `standard` this way. A project's own
+`[tool.basedpyright]` table or `pyrightconfig.json` takes precedence over
+either file.
+
 `:NoetherVim override` in a distro `after/lsp/` file creates yours with a
 copy to start from. To start from lspconfig's settings alone, without
 NoetherVim's, set `lsp = &#123; lua_ls = false &#125;` in `lua/config.lua`.
@@ -1034,12 +1032,21 @@ Available bundles (grouped by category): ~
     `go`             go.nvim: Go test gen, struct tags, interface impl.
     `java`           nvim-jdtls: proper Java LSP (requires special setup).
     `python`         venv-selector.nvim: virtual environment switching.
+                     `no venv` in the statusline means the language server
+                     cannot find some imports and no environment is in use:
+                     click it, or run `:VenvSelect`, to pick one, once per
+                     project. `["python.env"] = false` in
+                     `statusline.layout` hides it.
     `latex`          VimTeX, img-clip, bibtex picker, LaTeX textobjects.
                      `&lt;LocalLeader&gt;lf` makes the PDF viewer follow the
                      cursor until pressed again.
                      Some of its snippets expect a particular preamble;
                      which ones, and what it looks like, are written up at
                      https://nathanaelsrawley.com/noethervim/guides/latex-setup/
+                     Documents compile with LuaLaTeX. For another engine,
+                     put `% !TeX program = pdflatex` at the top of one, or
+                     for all of them, in `lua/options.lua`: &gt;lua
+        vim.g.vimtex_compiler_latexmk_engines = &#123; ["_"] = "-pdf" &#125;
                      Requires: latexmk, TeX distribution.
                      For citations, see the `zotero` bundle under writing/.
     `web-dev`        JS/TS template string + inline color preview.
@@ -1059,9 +1066,9 @@ Available bundles (grouped by category): ~
     `http`           kulala.nvim HTTP/REST/gRPC/GraphQL client.
     `git`            Fugitive, Flog, Fugit2, diffview, git-conflict.
     `ai`             CodeCompanion (Anthropic, OpenAI, Gemini, Ollama, …).
-                     Default: Anthropic. Override adapter in lua/plugins/.
+                     `&lt;Leader&gt;ai` opens a chat. Default: Anthropic; for
+                     another, `opts = &#123; adapter = "openai" &#125;` in lua/plugins/.
                      Requires: API key env var for cloud providers.
-    `refactoring`    Extract function/variable/block.
     `octo`           GitHub PRs / issues / reviews via the `gh` CLI.
                      `&lt;C-w&gt;O` opens the PR list. Requires `gh` (and
                      a one-time `gh auth login`).
@@ -1080,7 +1087,8 @@ Available bundles (grouped by category): ~
 
     navigation/ ~
     `harpoon`        Fast per-project file marks.
-    `flash`          Enhanced f/t and / motions with jump labels.
+    `flash`          Jump labels on every match with `S`, and f/t motions that
+                     show their targets.
                      Note: the flash bundle remaps `S` in normal mode from the
                      core global-substitute shortcut to a flash jump. The core
                      `S` behavior remains accessible via `:%s/`.
@@ -1100,6 +1108,10 @@ Available bundles (grouped by category): ~
                                                          <a id="noethervim-obsidian" class="vimdoc-tag">*noethervim-obsidian*</a>
     `obsidian`       Obsidian vault integration (obsidian.nvim).
                      Recommended: also enable the markdown bundle.
+                     `&lt;Leader&gt;ol` picks a link, SearchLeader+oq a note. In
+                     a vault, obsidian.nvim adds `&lt;CR&gt;`, `&lt;C-a&gt;`, `&lt;C-x&gt;`,
+                     `]o` and `[o`; `vim.g.obsidian_default_keymap = false`
+                     turns those off.
                      Name the vault in obsidian.nvim's `workspaces`: &gt;lua
         -- lua/plugins/obsidian.lua
         return &#123; "obsidian-nvim/obsidian.nvim", opts = &#123; workspaces = &#123;
@@ -1113,15 +1125,12 @@ Available bundles (grouped by category): ~
                      writing profile hard-wraps by default, so this is its
                      counterpart. `g/` searches verbatim for one search.
                      See <a href="#noethervim-filetype-profiles">|noethervim-filetype-profiles|</a>.
-    `presentation`   Slide presentations (presenting.nvim) + showkeys.
 
     terminal/ ~
     `better-term`    Named terminal windows.
-    `tmux`           Tmux window naming.
-                     Note: vim-tmux-navigator remaps `&lt;C-h/j/k/l&gt;` to navigate
-                     both Neovim splits and tmux panes seamlessly. This
-                     overrides the core window-navigation shortcuts (which do
-                     the same thing for Neovim splits only).
+    `tmux`           `&lt;C-h/j/k/l&gt;` move between Neovim windows and tmux panes
+                     alike, in place of core's keys for windows only, and
+                     `&lt;C-\&gt;` goes back to the last one.
     `remote-dev`     distant.nvim SSH editing.
 
     ui/ ~
@@ -1135,7 +1144,8 @@ Available bundles (grouped by category): ~
                      highlight tweaks are core features and work without
                      this bundle. See <a href="#noethervim-colorscheme-tweaks">|noethervim-colorscheme-tweaks|</a>.
     `eye-candy`      Animations and a diagnostics scrollbar.
-    `minimap`        Sidebar minimap with diagnostics and git signs.
+    `minimap`        Sidebar minimap with diagnostics and git signs, off until
+                     `&lt;C-w&gt;m`.
     `helpview`       Rendered :help pages.
     `tableaux`       noethervim-tableaux: animated mathematical dashboard
                      scenes (Sieve, Collatz, Lorenz, Game of Life, …).
@@ -1144,6 +1154,7 @@ Available bundles (grouped by category): ~
     `training`       Vim motion and typing practice (vim-be-good,
                      speedtyper, typr).
     `hardtime`       Motion habit trainer.
+    `presentation`   Slide presentations (presenting.nvim) + showkeys.
 
 Each bundle file contains full documentation (plugins, keymaps,
 commands, and requirements) in its header comment. Browse them with
@@ -1804,9 +1815,11 @@ with `tools/debug` gets you codelldb; `languages/python` gets you black.
 
 To decline, set this in your init.lua before `lazy.setup`: &gt;lua
     vim.g.noethervim_auto_install = false
-Nothing is then fetched on your behalf. Bundles still declare what they
-need, `:checkhealth noethervim` still names anything missing, and
-`:Mason` still installs on request. Set this when a toolchain is managed
+No tool, server or parser is then fetched on your behalf. Bundles still
+declare what they need, `:checkhealth noethervim` still names the tools and
+parsers missing, and `:Mason` still installs on request. What a plugin
+downloads or builds for itself is part of installing it: `build = false` in
+a spec of yours for the plugin declines that. Set this when a toolchain is managed
 outside the editor, by Nix, by system packages, or by a project-local
 environment, where a second copy under Mason is at best redundant and at
 worst a version you did not choose.
@@ -1898,7 +1911,6 @@ Prefixes: ~
                       `ZQ` and `ZZ` are Vim defaults, listed for the shape.
                       `ZW` is the "kill nvim" key; `ZX` is the one that saves
                       every buffer it can before forcing out.
-                      `ZR` (scratch sweep) deletes unnamed scratch buffers.
 
                                                         <a id="noethervim-running" class="vimdoc-tag">*noethervim-running*</a>
 Running code: ~
@@ -2242,6 +2254,8 @@ Shadowed defaults: ~
                     (default: go N-1 lines down, first non-blank)
     `+`             New tab on a scratch buffer
                     (default: go to next line, first non-blank)
+    `&lt;C-w&gt;l`        Prefix for lazy.nvim's window and commands
+                    (default: window right: use `&lt;C-l&gt;`)
     `&lt;C-w&gt;&lt;C-q&gt;`    Open quickfix
                     (default: close window: use `&lt;C-w&gt;q` or `:q`)
     `&lt;C-w&gt;Q`        Toggle every diagnostic Neovim knows of in the
@@ -2269,7 +2283,7 @@ Shadowed defaults: ~
     Note on `;`: If you lean on `f&#123;char&#125;` / `t&#123;char&#125;` motions with `;` / `,`
     to repeat them, revert in `lua/keymaps.lua`:
 &gt;lua
-    vim.keymap.set(&#123; "n", "v" &#125;, ";", ";", &#123; desc = "repeat f/t motion" &#125;)
+    vim.keymap.set(&#123; "n", "x" &#125;, ";", ";", &#123; desc = "repeat f/t motion" &#125;)
     If you don't reach for `;` / `,` repeat often, give the swap a try.
     The cmdline becomes a one-key hop and the habit sticks fast.
 
@@ -2484,21 +2498,21 @@ Select mode in Oil: ~
 9.2 STATUSLINE                                        <a id="noethervim-statusline" class="vimdoc-tag">*noethervim-statusline*</a>
 
 NoetherVim uses heirline.nvim for its statusline. Toggle components
-with the `&lt;C-w&gt;s` prefix:
+with the `&lt;C-w&gt;B` prefix (B for bar):
 
-    `&lt;C-w&gt;sg`           Toggle git component
-    `&lt;C-w&gt;sp`           Toggle PDF size indicator (latex bundle)
-    `&lt;C-w&gt;sl`           Toggle LSP component
-    `&lt;C-w&gt;sf`           Toggle the filetype-profile marker. Starts from
+    `&lt;C-w&gt;Bg`           Toggle git component
+    `&lt;C-w&gt;Bp`           Toggle PDF size indicator (latex bundle)
+    `&lt;C-w&gt;Bl`           Toggle LSP component
+    `&lt;C-w&gt;Bf`           Toggle the filetype-profile marker. Starts from
                         `statusline = &#123; layout = &#123; profile = true &#125; &#125;`;
                         see <a href="#noethervim-statusline-segments">|noethervim-statusline-segments|</a>.
-    `&lt;C-w&gt;sP`           Split the path: project-relative directory as its
+    `&lt;C-w&gt;BP`           Split the path: project-relative directory as its
                         own component, bare filename beside it
-    `&lt;C-w&gt;s&lt;C-p&gt;`       PDF mode: drop the git and LSP blocks and show the
+    `&lt;C-w&gt;B&lt;C-p&gt;`       PDF mode: drop the git and LSP blocks and show the
                         PDF size, for a bar that stays quiet while a
                         document compiles. Press it again for the standard
                         bar.
-    `&lt;C-w&gt;s&lt;C-s&gt;`       Back to the standard bar, whatever the toggles
+    `&lt;C-w&gt;B&lt;C-s&gt;`       Back to the standard bar, whatever the toggles
                         above have been left at.
 
 Clickable components: ~
@@ -2755,8 +2769,9 @@ Segments and layout ~
 The main bar is made of blocks with ids. NoetherVim's own are
 `diagnostics`, `busy` and `filename` on the left and `lsp`, `git` and
 `profile` on the right. Bundles add segments: `latex.compile` and
-`latex.pdfsize` (latex), `dap` (debug). `statusline.layout` in
-`lua/config.lua` shows, hides or moves any of them by id: &gt;lua
+`latex.pdfsize` (latex), `python.env` (python), `dap` (debug).
+`statusline.layout` in
+`lua/config.lua` shows or hides any of them by id, and moves the segments: &gt;lua
     return &#123;
       statusline = &#123;
         layout = &#123;
@@ -2766,9 +2781,9 @@ The main bar is made of blocks with ids. NoetherVim's own are
         &#125;,
       &#125;,
     &#125;
-`true` and `false` set where a block starts; the `&lt;C-w&gt;s` keys and the
+`true` and `false` set where a block starts; the `&lt;C-w&gt;B` keys and the
 presets still flip it afterwards, except that a block you set here keeps
-your setting through `&lt;C-w&gt;s&lt;C-p&gt;` and `&lt;C-w&gt;s&lt;C-s&gt;`.
+your setting through `&lt;C-w&gt;B&lt;C-p&gt;` and `&lt;C-w&gt;B&lt;C-s&gt;`.
 
 A segment of your own goes in `statusline.segments`, by id. A provider
 returns text, or chunks of text with a highlight group (or a `&#123; fg = ...
@@ -3209,8 +3224,8 @@ user_config ~
 Run `:checkhealth noethervim` to verify your setup. The report has one
 group of sections per part of the setup:
 
-- Environment: the Neovim version; required tools (git, rg, fd) and
-  optional ones (node, zoxide, lazygit, tree-sitter); the terminal (true
+- Environment: the Neovim version; required tools (git, rg, fd,
+  tree-sitter) and optional ones (node, zoxide, lazygit); the terminal (true
   color, `&lt;S-CR&gt;`, a Nerd Font; a heuristic, see below)
 - Install: whether `init.lua` imports `noethervim.core`, its template
   version, `disabled_plugins` entries for a plugin NoetherVim replaces,
@@ -3259,10 +3274,9 @@ A: Call `vim.lsp.config()` and `vim.lsp.enable()` in
    install it, add it to `ensure_installed` with a plugin override:
 &gt;lua
     &#123; "neovim/nvim-lspconfig",
-      opts = &#123; ensure_installed = &#123; "lua_ls", "basedpyright", ..., "gopls" &#125; &#125; &#125;
-   `ensure_installed` is an array, so the table-form override REPLACES
-   the distro list, so include every server you want loaded. To extend
-   the distro list instead, see <a href="#noethervim-user-plugins-arrays">|noethervim-user-plugins-arrays|</a>.
+      opts = &#123; ensure_installed = &#123; "gopls" &#125; &#125; &#125;
+   This adds to the servers NoetherVim and your bundles install. To
+   install fewer, see <a href="#noethervim-user-plugins-arrays">|noethervim-user-plugins-arrays|</a>.
 
 Q: How do I add a linter?~
 A: NoetherVim uses nvim-lint alongside conform.nvim. Most linting is
@@ -3271,7 +3285,7 @@ A: NoetherVim uses nvim-lint alongside conform.nvim. Most linting is
 &gt;lua
     &#123; "mfussenegger/nvim-lint",
       opts = &#123; linters_by_ft = &#123; sh = &#123; "shellcheck" &#125;, yaml = &#123; "yamllint" &#125; &#125; &#125; &#125;
-   `linters_by_ft.&lt;ft&gt;` is also an array; same caveat applies. See
+   A list given for a filetype replaces the one that was there. See
    <a href="#noethervim-user-plugins-arrays">|noethervim-user-plugins-arrays|</a>.
 
                                           <a id="noethervim-diagnostic-display" class="vimdoc-tag">*noethervim-diagnostic-display*</a>
@@ -3393,8 +3407,8 @@ A: By design. NoetherVim keeps `y` and `p` bound to Vim's unnamed
     Visual                   Y / P                    shorthand yank / paste
     Insert                   &lt;C-v&gt;                    paste (see caveat)
     Cmdline                  &lt;C-y&gt;                    yank cmdline to clipboard
-                             &lt;C-r&gt;*                   insert clipboard (built-in)
-    Any mode (nvim defualt)  "*y  / "*p               unmapped register access
+                             &lt;C-r&gt;+                   insert clipboard (built-in)
+    Normal, Visual (Neovim)  "+y  / "+p               unmapped register access
    To opt into the "everything through OS clipboard" default,
    override in `lua/options.lua`:
 &gt;lua
