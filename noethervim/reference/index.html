@@ -1053,7 +1053,10 @@ by hand. Open `:NoetherVim bundles` (or SearchLeader+cb) and:
               file is written, with [y]es / [n]o confirmation.
     &lt;C-x&gt;     Disable bundle. Re-comments the active `import` line,
               again behind a diff prompt.
-    &lt;CR&gt;      Open the bundle source file (unchanged).
+    &lt;CR&gt;      Open the bundle's source, read-only. A bar at the top says
+              whether it is on, with buttons to enable or disable it and to
+              override it; &lt;CR&gt; there has the same in a menu. See
+              <a href="#noethervim-winbar">|noethervim-winbar|</a>.
     &lt;C-o&gt;     Seed a user override for this bundle in
               `lua/plugins/&lt;name&gt;.lua`, listing the upstream spec's repo
               strings as commented stubs. Same as opening the source and
@@ -2282,6 +2285,7 @@ Clickable components: ~
     Deleted-file flag   Offer to write the buffer back (see below)
     New-file flag       Report that nothing is at that path yet (see below)
     Outdated flag       Offer to reload the buffer, or diff it (see below)
+    Read-only padlock   Say why the buffer is locked, and what to do instead
     Scratch flag        Offer to save the buffer under a name
     Directory indicator Explain the cwd mismatch, offer `:lcd` (see below)
     LSP indicator       Open `:LspInfo`
@@ -2632,12 +2636,39 @@ its focused buffer's file icon, `project: filename` label (derived from
 git root), and a `●` modified indicator. Tabs have per-tab close
 buttons and shrink gracefully when many tabs are open.
 
+When they do not all fit, `‹2` and `3›` count the tabs left out on either
+side, and a button at the right gives the number of tabs in all. Clicking
+one opens a menu of those tabs: click one, or move with `j` and `k` and
+press &lt;CR&gt;.
+
 Tab management keymaps: ~
     `+`                 Open a new tab on an empty scratch buffer
     `&lt;C-w&gt;&lt;A-h&gt;`        Move current tab left
     `&lt;C-w&gt;&lt;A-l&gt;`        Move current tab right
     `[t` / `]t`         Previous / next tab
+    SearchLeader+fT   Pick a tab from a list, with a preview
     `&gt;t` / `&lt;t`         Move current tab right / left
+
+                                                        <a id="noethervim-winbar" class="vimdoc-tag">*noethervim-winbar*</a>
+The bar at the top of a window ~
+
+Most windows have none. One appears where the next step may not be plain,
+says what you are looking at, and offers that step as a button:
+
+    A bundle's source     whether the bundle is on; enable or disable it,
+                          override it
+    Another file of       change it in your config, which is what
+    NoetherVim's          `:NoetherVim override` does
+    A config template     write it into `lua/`, or open the one you have
+    A file changed on     compare the two (|:DiffOrig|), or reload when the
+    disk                  buffer has no edits
+    A deleted file        write it back
+    A diff                which side is which; for |:DiffOrig|, close it
+
+In NoetherVim's own files, which open read-only, &lt;CR&gt; has the same choices
+in a menu. With `vim.g.noethervim_dev` set they are yours to edit, and have
+neither. To have no bar, set `statusline = &#123; bars = &#123; winbar = false &#125; &#125;`
+in `lua/config.lua`; see <a href="#noethervim-user-config">|noethervim-user-config|</a>.
 
                                               <a id="noethervim-tabline-bufferline" class="vimdoc-tag">*noethervim-tabline-bufferline*</a>
 Switching to a bufferline ~
