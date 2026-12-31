@@ -18,6 +18,14 @@
   {
     "kind": "phantom-node",
     "severity": "info",
+    "message": "'NatePerverseSheaves' is planned (cited/registered but has no folder yet).",
+    "refs": [
+      "NatePerverseSheaves"
+    ]
+  },
+  {
+    "kind": "phantom-node",
+    "severity": "info",
     "message": "'NateModularForms' is planned (cited/registered but has no folder yet).",
     "refs": [
       "NateModularForms"
@@ -45,14 +53,6 @@
     "message": "'NateModularRepTheory' is planned (cited/registered but has no folder yet).",
     "refs": [
       "NateModularRepTheory"
-    ]
-  },
-  {
-    "kind": "phantom-node",
-    "severity": "info",
-    "message": "'NatePerverseSheaves' is planned (cited/registered but has no folder yet).",
-    "refs": [
-      "NatePerverseSheaves"
     ]
   },
   {
@@ -130,54 +130,6 @@
   {
     "kind": "phantom-node",
     "severity": "info",
-    "message": "'NateSpinGeometry' is planned (cited/registered but has no folder yet).",
-    "refs": [
-      "NateSpinGeometry"
-    ]
-  },
-  {
-    "kind": "phantom-node",
-    "severity": "info",
-    "message": "'NateManifoldAnalysis' is planned (cited/registered but has no folder yet).",
-    "refs": [
-      "NateManifoldAnalysis"
-    ]
-  },
-  {
-    "kind": "phantom-node",
-    "severity": "info",
-    "message": "'NateGaugeTheory' is planned (cited/registered but has no folder yet).",
-    "refs": [
-      "NateGaugeTheory"
-    ]
-  },
-  {
-    "kind": "phantom-node",
-    "severity": "info",
-    "message": "'NateCalcVariations' is planned (cited/registered but has no folder yet).",
-    "refs": [
-      "NateCalcVariations"
-    ]
-  },
-  {
-    "kind": "phantom-node",
-    "severity": "info",
-    "message": "'NateDynamicalSystems' is planned (cited/registered but has no folder yet).",
-    "refs": [
-      "NateDynamicalSystems"
-    ]
-  },
-  {
-    "kind": "phantom-node",
-    "severity": "info",
-    "message": "'NateGroupCohomology' is planned (cited/registered but has no folder yet).",
-    "refs": [
-      "NateGroupCohomology"
-    ]
-  },
-  {
-    "kind": "phantom-node",
-    "severity": "info",
     "message": "'NateHomotopyTypeTheory' is planned (cited/registered but has no folder yet).",
     "refs": [
       "NateHomotopyTypeTheory"
@@ -245,6 +197,54 @@
     "message": "'NateGeometrizedLanglands' is planned (cited/registered but has no folder yet).",
     "refs": [
       "NateGeometrizedLanglands"
+    ]
+  },
+  {
+    "kind": "phantom-node",
+    "severity": "info",
+    "message": "'NateCalcVariations' is planned (cited/registered but has no folder yet).",
+    "refs": [
+      "NateCalcVariations"
+    ]
+  },
+  {
+    "kind": "phantom-node",
+    "severity": "info",
+    "message": "'NateDynamicalSystems' is planned (cited/registered but has no folder yet).",
+    "refs": [
+      "NateDynamicalSystems"
+    ]
+  },
+  {
+    "kind": "phantom-node",
+    "severity": "info",
+    "message": "'NateGaugeTheory' is planned (cited/registered but has no folder yet).",
+    "refs": [
+      "NateGaugeTheory"
+    ]
+  },
+  {
+    "kind": "phantom-node",
+    "severity": "info",
+    "message": "'NateGroupCohomology' is planned (cited/registered but has no folder yet).",
+    "refs": [
+      "NateGroupCohomology"
+    ]
+  },
+  {
+    "kind": "phantom-node",
+    "severity": "info",
+    "message": "'NateManifoldAnalysis' is planned (cited/registered but has no folder yet).",
+    "refs": [
+      "NateManifoldAnalysis"
+    ]
+  },
+  {
+    "kind": "phantom-node",
+    "severity": "info",
+    "message": "'NateSpinGeometry' is planned (cited/registered but has no folder yet).",
+    "refs": [
+      "NateSpinGeometry"
     ]
   },
   {
@@ -326,15 +326,6 @@
     "refs": [
       "NatePrelim",
       "NateCombinatorics"
-    ]
-  },
-  {
-    "kind": "unsupported-edge",
-    "severity": "info",
-    "message": "Overlay prereq (NateElemAnalysis -> NateCalculus) is manual, no backing \\cite found.",
-    "refs": [
-      "NateElemAnalysis",
-      "NateCalculus"
     ]
   },
   {
@@ -538,36 +529,9 @@
   {
     "kind": "unsupported-edge",
     "severity": "info",
-    "message": "Overlay prereq (NateAlgNumberTheory -> NateFunctionFields) is manual, no backing \\cite found.",
-    "refs": [
-      "NateAlgNumberTheory",
-      "NateFunctionFields"
-    ]
-  },
-  {
-    "kind": "unsupported-edge",
-    "severity": "info",
-    "message": "Overlay prereq (NateLocalFieldTheory -> NateFunctionFields) is manual, no backing \\cite found.",
-    "refs": [
-      "NateLocalFieldTheory",
-      "NateFunctionFields"
-    ]
-  },
-  {
-    "kind": "unsupported-edge",
-    "severity": "info",
     "message": "Overlay prereq (NateCommAlg -> NateFunctionFields) is manual, no backing \\cite found.",
     "refs": [
       "NateCommAlg",
-      "NateFunctionFields"
-    ]
-  },
-  {
-    "kind": "unsupported-edge",
-    "severity": "info",
-    "message": "Overlay prereq (NateCoreAlgebra -> NateFunctionFields) is manual, no backing \\cite found.",
-    "refs": [
-      "NateCoreAlgebra",
       "NateFunctionFields"
     ]
   },
