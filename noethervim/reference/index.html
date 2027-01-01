@@ -1190,7 +1190,9 @@ Available bundles (grouped by category): ~
                      `&lt;Leader&gt;ol` picks a link, SearchLeader+oq a note. In
                      a vault, obsidian.nvim adds `&lt;CR&gt;`, `&lt;C-a&gt;`, `&lt;C-x&gt;`,
                      `]o` and `[o`; `vim.g.obsidian_default_keymap = false`
-                     turns those off.
+                     turns those off. `&lt;CR&gt;` checks a box and clears it; for
+                     more states, set `checkbox = &#123; order = &#123; " ", "x",
+                     "&gt;", "~", "!" &#125; &#125;` in its `opts`.
                      Name the vault in obsidian.nvim's `workspaces`: &gt;lua
         -- lua/plugins/obsidian.lua
         return &#123; "obsidian-nvim/obsidian.nvim", opts = &#123; workspaces = &#123;
@@ -1759,7 +1761,17 @@ Other notable keymaps: ~
 
     Normal: ~
     `&lt;C-a&gt;` / `&lt;C-x&gt;` Enhanced increment/decrement (numbers, booleans,
-                      dates, operators, semver, via dial.nvim)
+                      dates, operators, semver, via dial.nvim); in
+                      markdown, heading levels and checkboxes too
+                                                       <a id="noethervim-checkbox" class="vimdoc-tag">*noethervim-checkbox*</a>
+    `&lt;CR&gt;`            In markdown, toggle the checkbox of the list item the
+                      cursor is on, `- [ ]` to `- [x]` and back; `.`
+                      repeats it. `&lt;C-a&gt;` does too, and over a selection
+                      toggles every item, but changes a number, date or
+                      word it knows first if one is at or after the cursor.
+                      In an Obsidian vault these are obsidian.nvim's keys
+                      (<a href="#noethervim-obsidian">|noethervim-obsidian|</a>): `&lt;CR&gt;` toggles there as
+                      well, `&lt;C-a&gt;` does not.
     `g&lt;C-a&gt;`/`g&lt;C-x&gt;` Sequential increment/decrement in visual selection
     `&lt;C-/&gt;`           Toggle comment (builtin gc/gcc, all modes)
     `&lt;C-S-r&gt;`         Comment lines and paste uncommented copy below
@@ -2015,6 +2027,9 @@ Shadowed defaults: ~
                     (default: go N-1 lines down, first non-blank)
     `+`             New tab on a scratch buffer
                     (default: go to next line, first non-blank)
+    `&lt;CR&gt;`          In markdown, on a list item with a checkbox: toggle it
+                    (<a href="#noethervim-checkbox">|noethervim-checkbox|</a>). Vim's own on any other line.
+                    (default: go to next line, first non-blank: use `j`)
     `&lt;C-w&gt;l`        Prefix for lazy.nvim's window and commands
                     (default: window right: use `&lt;C-l&gt;`)
     `&lt;C-w&gt;&lt;C-q&gt;`    Open quickfix
