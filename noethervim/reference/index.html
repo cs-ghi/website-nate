@@ -123,12 +123,22 @@ system requirements, and installation, see the README in the project root.</div>
                                                     <a id="noethervim-uninstall" class="vimdoc-tag">*noethervim-uninstall*</a>
 For initial installation (backup paths, the bootstrap `curl`, NVIM_APPNAME
 side-by-side trials, and uninstall / reset commands), see the README in
-the project root. Once Neovim is running, this help file is the reference.
+the project root, or:
+    https://nathanaelsrawley.com/noethervim/start/install/
+Once Neovim is running, this help file is the reference.
+
+lazy.nvim installs the distribution in `stdpath("data")`, normally
+`~/.local/share/nvim/lazy/NoetherVim/`. Your files stay in
+`stdpath("config")`, normally `~/.config/nvim/`, which an update does not
+touch.
 
 Updating: ~
 
 Run inside Neovim. This updates the distro and all plugins: &gt;vim
-    :Lazy update</div>
+    :Lazy update
+To undo an update, put back the `lazy-lock.json` you had before it and run
+`:Lazy restore`. The full steps, and how to reset or uninstall:
+    https://nathanaelsrawley.com/noethervim/guides/managing/</div>
 <div class="sl-heading-wrapper level-h2"><h2 id="3-quickstart">3. Quickstart</h2><a class="sl-anchor-link" href="#3-quickstart"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “3. Quickstart”</span></a></div>
 <div class="vimdoc-reference"><a id="noethervim-quickstart" class="vimdoc-tag">*noethervim-quickstart*</a>
 
@@ -169,8 +179,9 @@ Lessons teach a path through something; this help file answers a question
 about it. Neither replaces the other.
 
 A written walkthrough of a first session, for reading before or outside
-the editor, lives in `docs/onboarding/first-session.md` in the project
-root; `docs/onboarding/mathematicians.md` continues it for LaTeX work.</div>
+the editor, and its continuation for LaTeX work:
+    https://nathanaelsrawley.com/noethervim/start/first-session/
+    https://nathanaelsrawley.com/noethervim/start/mathematicians/</div>
 <div class="sl-heading-wrapper level-h2"><h2 id="4-user-configuration">4. User configuration</h2><a class="sl-anchor-link" href="#4-user-configuration"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “4. User configuration”</span></a></div>
 <div class="vimdoc-reference"><a id="noethervim-user-config" class="vimdoc-tag">*noethervim-user-config*</a>
 
@@ -871,7 +882,9 @@ NOTE: if you specify `config = function()` in your override spec, it
 REPLACES the upstream config function entirely. Only do this as a last
 resort.
 
-See `templates/plugins/example.lua` for more examples.
+See `templates/plugins/example.lua` for more examples. Specs for plugins
+NoetherVim leaves out on purpose, and why, are at:
+    https://nathanaelsrawley.com/noethervim/guides/recipes/
 
 ------------------------------------------------------------------------------
 4.8 LSP SERVERS                                         <a id="noethervim-user-lsp" class="vimdoc-tag">*noethervim-user-lsp*</a>

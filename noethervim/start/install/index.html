@@ -112,38 +112,13 @@ release, <code dir="auto">cargo install tree-sitter-cli</code>.</p>
 <p><strong>Fedora</strong></p>
 <div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="bash"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">sudo</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">dnf</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">install</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">neovim</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">git</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">curl</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">unzip</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">gcc</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">gcc-c++</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">make</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">ripgrep</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">fd-find</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">tree-sitter-cli</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">nodejs</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">npm</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="sudo dnf install neovim git curl unzip gcc gcc-c++ make ripgrep fd-find tree-sitter-cli nodejs npm"><div></div></button></div></figure></div>
 </details>
-<p>Some bundles need tools you install yourself. Optional extras are left out
-here; <code dir="auto">:checkhealth noethervim</code> reports the full picture for the bundles you
-actually enabled, and every bundle file lists its own requirements in its
-header. A bundle you enabled that cannot work without a missing tool also
-says so, once a session, where it matters: <code dir="auto">latexmk</code> on the first <code dir="auto">.tex</code>
-file, <code dir="auto">gh</code> when Neovim starts with no file to open. <code dir="auto">tool_warnings</code> in
-<code dir="auto">lua/config.lua</code> silences it.</p>
-<details>
-<summary>Bundles: extra tooling</summary>
-<!-- BEGIN GENERATED: bundle-requirements -->
-<ul>
-<li><code dir="auto">c-cpp</code> needs compile_commands.json</li>
-<li><code dir="auto">go</code> needs Go toolchain</li>
-<li><code dir="auto">java</code> needs a JDK 25 or newer</li>
-<li><code dir="auto">latex</code> needs latexmk</li>
-<li><code dir="auto">python</code> needs Python 3</li>
-<li><code dir="auto">rust</code> needs rust-analyzer, Cargo</li>
-<li><code dir="auto">web-dev</code> needs Node.js, npm</li>
-<li><code dir="auto">fff</code> needs the fff binary (downloaded on install, else built with cargo)</li>
-<li><code dir="auto">remote-dev</code> needs distant, distant on the remote host</li>
-<li><code dir="auto">tmux</code> needs tmux</li>
-<li><code dir="auto">ai</code> needs curl</li>
-<li><code dir="auto">git</code> needs libgit2</li>
-<li><code dir="auto">http</code> needs curl</li>
-<li><code dir="auto">octo</code> needs GitHub CLI</li>
-<li><code dir="auto">repl</code> needs a REPL for your language</li>
-<li><code dir="auto">task-runner</code> needs your project build tool</li>
-<li><code dir="auto">obsidian</code> needs a vault path</li>
-<li><code dir="auto">zotero</code> needs Zotero, sqlite3</li>
-</ul>
-<!-- END GENERATED: bundle-requirements -->
-</details>
+<p>Some bundles need tools you install yourself. <a href="https://nathanaelsrawley.com/noethervim/guides/bundles/">The bundle
+reference</a> lists
+them, and <code dir="auto">:checkhealth noethervim</code> checks those of the bundles you enabled. A
+bundle you enabled that cannot work without a missing tool also says so, once
+a session, where it matters: <code dir="auto">latexmk</code> on the first <code dir="auto">.tex</code> file, <code dir="auto">gh</code> when
+Neovim starts with no file to open. <code dir="auto">tool_warnings</code> in <code dir="auto">lua/config.lua</code>
+silences it.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="installation">Installation</h2><a class="sl-anchor-link" href="#installation"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Installation”</span></a></div>
 <aside aria-label="Caution" class="starlight-aside starlight-aside--caution"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10.67 1.47-8.05-14a3 3 0 0 0-5.24 0l-8 14A3 3 0 0 0 3.94 22h16.12a3 3 0 0 0 2.61-4.53Zm-1.73 2a1 1 0 0 1-.88.51H3.94a1 1 0 0 1-.88-.51 1 1 0 0 1 0-1l8-14a1 1 0 0 1 1.78 0l8.05 14a1 1 0 0 1 .05 1.02v-.02ZM12 8a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V9a1 1 0 0 0-1-1Z"/></svg>Caution</p><div class="starlight-aside__content"><p>The command below replaces <code dir="auto">~/.config/nvim/init.lua</code>. If you have a Neovim config, move it
 out of the way first (a directory you do not have gives an error you can ignore):</p><div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="bash"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">mv</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">~/.config/nvim</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">~/.config/nvim.bak</span></div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">mv</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">~/.local/share/nvim</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">~/.local/share/nvim.bak</span></div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">mv</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">~/.local/state/nvim</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">~/.local/state/nvim.bak</span></div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">mv</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">~/.cache/nvim</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">~/.cache/nvim.bak</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="mv ~/.config/nvim ~/.config/nvim.bakmv ~/.local/share/nvim ~/.local/share/nvim.bakmv ~/.local/state/nvim ~/.local/state/nvim.bakmv ~/.cache/nvim ~/.cache/nvim.bak"><div></div></button></div></figure></div><p>See <a href="/noethervim/guides/managing/#migrating-from-an-existing-config">migrating from an existing config</a> for granular
